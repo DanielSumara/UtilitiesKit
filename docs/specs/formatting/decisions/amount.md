@@ -1,0 +1,6 @@
+# Decisions: formatting/amount
+
+- Q-1 What public API shape does it have? → One `AmountFormatter(locale:)` with `amount(from:isoCode:) -> Decimal?`, `currencySymbol(isoCode:) -> String?` and `currencyName(isoCode:) -> String?`; display formatting joins it later, as outputs join `DisplayDateFormatter`. The maximum fraction digits are not supplied by the caller: the formatter takes them from the currency code and keeps them internal. The code is a `String`, as in `DK.CurrencyOption.isoCode` and DataKit's `Money`, not `Locale.Currency`, and the formatter is not bound to one currency. Shapes: Goal, Data, BR-1, BR-3, AC-12. (create-spec, 2026-11-02)
+- Q-2 What does grouped input such as "1 234,50" parse to? → 1234.5: a space, no-break space or narrow no-break space between groups of three digits of the whole part is accepted. A comma or a dot stays the decimal separator, so "1,234" is 1.234. Shapes: Glossary, BR-2, AC-2, AC-3. (create-spec, 2026-11-02)
+- Q-3 What does a sign, as in "-3" or "+3", parse to? → `nil`: typed amounts are magnitudes and no sign is accepted. Shapes: Scope › Out, BR-2, AC-5. (create-spec, 2026-11-02)
+- Q-4 How are fraction digits counted against the currency's maximum? → By value: trailing zeros don't count, so "12,500" is 12.5 and passes for PLN. Shapes: Glossary, BR-3, AC-6. (create-spec, 2026-11-02)
