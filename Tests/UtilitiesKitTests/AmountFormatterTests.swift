@@ -77,4 +77,24 @@ extension AmountFormatterTests {
             #expect(polish.currencyName(isoCode: code) == nil)
         }
     }
+
+    @Test func `AC-4 empty parts and separators`() {
+        #expect(amounts([",5", "5,", "1,234"]) == [0.5, 5, nil])
+        let texts = ["1.234,5", "1,234.5", "1,2,3", ",", ".", "", "   "]
+        #expect(amounts(texts) == Array(repeating: nil, count: texts.count))
+    }
+
+    @Test func `AC-6 fraction digits follow the currency`() {
+        #expect(amounts(["12,34", "12,500", "12,345"]) == [12.34, 12.5, nil])
+        #expect(amounts(["1500", "15,0", "15,5"], isoCode: "JPY") == [1500, 15, nil])
+        #expect(amounts(["1,234", "1,2345"], isoCode: "KWD") == [1.234, nil])
+    }
+
+    @Test func `AC-7 zero, leading zeros and the significant digit limit`() {
+        let expected = [Decimal(0), Decimal(0), Decimal(string: "7.5", locale: nil), Decimal(string: "1250.505", locale: nil)]
+        #expect(amounts(["0", "0,00", "007,50", "1 250,505"], isoCode: "KWD") == expected)
+        let digits38 = "12345678901234567890123456789012345678"
+        #expect(amounts([digits38]) == [Decimal(string: digits38, locale: nil)])
+        #expect(amounts(["123456789012345678901234567890123456789"]) == [nil])
+    }
 }

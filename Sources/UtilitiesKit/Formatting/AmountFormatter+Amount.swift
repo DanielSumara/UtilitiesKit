@@ -2,7 +2,7 @@ import Foundation
 
 extension AmountFormatter {
     public func amount(from text: String, isoCode: String) -> Decimal? {
-        guard isKnownCurrency(isoCode: isoCode) else {
+        guard let maximumFractionDigits = fractionDigits(isoCode: isoCode) else {
             return nil
         }
         let scalars = Array(text.trimmingCharacters(in: .whitespacesAndNewlines).unicodeScalars)
@@ -16,12 +16,19 @@ extension AmountFormatter {
         else {
             return nil
         }
+        let significantFraction = fractionScalars.dropLast(fractionScalars.reversed().prefix { $0 == "0" }.count)
+        let significantDigits = (whole + String(String.UnicodeScalarView(significantFraction))).drop { $0 == "0" }
+        guard significantFraction.count <= maximumFractionDigits, significantDigits.count <= Self.maximumSignificantDigits else {
+            return nil
+        }
         var normalized = whole.isEmpty ? "0" : whole
         if !fractionScalars.isEmpty {
             normalized += "." + String(String.UnicodeScalarView(fractionScalars))
         }
         return Decimal(string: normalized, locale: nil)
     }
+
+    private static let maximumSignificantDigits = 38
 
     private static func isASCIIDigit(_ scalar: Unicode.Scalar) -> Bool {
         ("0"..."9").contains(scalar)
