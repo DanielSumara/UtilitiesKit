@@ -67,7 +67,7 @@ Depends on: —
 |---|---|---|---|---|
 | S1 | Done | d3c1c13 | 2e4eada | 0 fixed / 0 rejected |
 | S2 | Done | 8198e0e | 5f90b1c | 0 fixed / 0 rejected |
-| S3 | Pending | — | — | — |
+| S3 | Done | 066fcb6 | f60fa53 (HomeBudgetApps 9d8f873..c405438) | 0 fixed / 0 rejected |
 
 ## Open questions
 - None
