@@ -12,6 +12,6 @@ Time for the apps without calling `Date()`: a wall-clock contract an app injects
 ## Specs
 | Spec | Level | Scope | Mockup | Status |
 |---|---|---|---|---|
-| clock/wall-clock | capability | Wall-clock contract: the current instant; an instant's calendar date and weekday, and a date's start instant, in a calendar and time zone; time changes | — | Not started |
+| [clock/wall-clock](wall-clock.md) | capability | `WallClock` (now, time changes); `CalendarDateConverter`: an instant's `CalendarDate` and weekday, a date's start instant, in a calendar and time zone | — | Draft |
 
 ## Later

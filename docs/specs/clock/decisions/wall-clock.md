@@ -1,0 +1,4 @@
+# Decisions: clock/wall-clock
+
+- Q-1 In what shape do the conversions give an instant's calendar date? → A UtilitiesKit value, `CalendarDate` (year, month, day, weekday), created only by the converter so its weekday always matches its date. It is calendar-agnostic, not a stored day: DataKit's `Day` stays the apps' date type, and `UtilitiesKit/CLAUDE.md` › Rules is reworded to allow it. Plain integers and `DateComponents` were not taken: a tuple carries no type, and `DateComponents` makes every field optional. Shapes: Scope, Data, BR-6, BR-9, AC-10, AC-13. (create-spec, 2026-11-02)
+- Q-2 Does the converter fall back when the calendar or time zone is left out? → Yes: each defaults to `.autoupdatingCurrent`, like `DisplayDateFormatter` (formatting/month-title Q-6), while a Core passes its injected values. Shapes: Data, BR-3, BR-9, AC-10, AC-13. (create-spec, 2026-11-02)
