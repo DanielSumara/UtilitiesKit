@@ -1,5 +1,5 @@
 # Wall clock
-Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: clock · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
+Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: clock · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
 
 ## Goal
 The wall-clock contract a Core injects instead of calling `Date()`: the current instant and a stream of time changes that may move today. Next to it, one converter configured with a time zone gives an instant's Gregorian calendar date and weekday, and a date's first instant; a date is either right or absent, never a neighbouring day (BR-5).
