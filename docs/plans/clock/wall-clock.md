@@ -1,8 +1,8 @@
 # Wall clock — implementation plan
 Spec: UtilitiesKit/docs/specs/clock/wall-clock.md
 Repo: UtilitiesKit
-Status: Ready
-Run base: —
+Status: In progress
+Run base: d3c1c13a4a2283b9310964ea5465747461fd5c5a
 Depends on: —
 
 ## Slices
@@ -65,7 +65,7 @@ Depends on: —
 ## Progress
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
-| S1 | Pending | — | — | — |
+| S1 | Done | d3c1c13 | 2e4eada | 0 fixed / 0 rejected |
 | S2 | Pending | — | — | — |
 | S3 | Pending | — | — | — |
 
