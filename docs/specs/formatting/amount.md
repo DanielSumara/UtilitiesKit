@@ -1,5 +1,5 @@
 # Amount
-Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
+Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
 
 ## Goal
 Amounts typed by a user and the currencies they are in: one preconfigured `AmountFormatter` turns typed text into a `Decimal` for an ISO 4217 code, with a comma or a dot as the decimal separator and optional spaces between thousands, and gives a currency's display-ready symbol and localized name in its locale. An amount is either exactly what was typed or absent: never rounded, never guessed (BR-2, BR-3). Fraction digits come from the currency, not from the caller (Q-1).
@@ -87,3 +87,4 @@ A formatter is Polish (pl_PL) and the code PLN unless a check gives another.
 ## Changelog
 - 2026-11-02 Drafted from the placeholder: one `AmountFormatter` with `amount(from:isoCode:)`, `currencySymbol(isoCode:)` and `currencyName(isoCode:)`; fraction digits from the currency and counted without trailing zeros; grouping spaces accepted, no sign (Q-1–Q-4) (create-spec)
 - 2026-11-02 Revalidated: the known-code list named as `Locale.Currency.isoCurrencies` (BR-4), the "1,234" example tied to BR-3 (BR-2) and the 38-digit reason corrected (BR-3); Approved (review-spec round 2)
+- 2026-11-02 Implemented: [plan](../../plans/formatting/amount.md), 4867d5e..9814df1

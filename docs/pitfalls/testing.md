@@ -5,3 +5,4 @@
 - SwiftLint `sorted_imports` puts `import Testing` before `import TestUtilitiesKit`
 - Both `match` overloads record the no-language issue at their own call site: compare comments and return values across overloads, lines only when both calls share one explicit `sourceLocation`
 - Entries built on one line share a line number: compare whole `SourceLocation` values (with column) to tell them apart
+- A `Decimal` array or literal such as `[7.5, 1250.505]` is built from `Double` and carries binary noise (1250.505 becomes 1250.5050000000002048): build expected values with `Decimal(string:locale:)`

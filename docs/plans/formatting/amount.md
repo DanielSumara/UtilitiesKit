@@ -1,8 +1,8 @@
 # Amount — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/amount.md
 Repo: UtilitiesKit
-Status: Ready
-Run base: —
+Status: Done
+Run base: 4867d5e
 Depends on: —
 
 ## Slices
@@ -78,10 +78,10 @@ Depends on: —
 ## Progress
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
-| S1 | Pending | — | — | — |
-| S2 | Pending | — | — | — |
-| S3 | Pending | — | — | — |
-| S4 | Pending | — | — | — |
+| S1 | Done | 4867d5e | 1f16e43 | 0 fixed / 0 rejected |
+| S2 | Done | 1f16e43 | 0d6f432 | 0 fixed / 0 rejected |
+| S3 | Done | 0d6f432 | cec5bed | 0 fixed / 0 rejected |
+| S4 | Done | cec5bed | 9814df1 | 0 fixed / 0 rejected |
 
 ## Open questions
 - None
