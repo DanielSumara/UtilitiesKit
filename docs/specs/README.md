@@ -14,6 +14,6 @@ A spec covers one screen or one capability of one feature; behavior spanning two
 | formatting | formatting/calendar-names | `DisplayDateFormatter`: weekday names in the locale's week order, standalone month names | Not started |
 | formatting | formatting/amount | Parsing typed amounts with a comma or a dot; currency symbol and localized name | Not started |
 | clock | [clock/clock](clock/clock.md) | Clock feature map: wall-clock contract and calendar dates of instants | — |
-| clock | [clock/wall-clock](clock/wall-clock.md) | `WallClock` (now, time changes); `CalendarDateConverter`: an instant's Gregorian `CalendarDate` and weekday, a date's start instant, in a time zone | Planned |
+| clock | [clock/wall-clock](clock/wall-clock.md) | `WallClock` (now, time changes); `CalendarDateConverter`: an instant's Gregorian `CalendarDate` and weekday, a date's start instant, in a time zone | Implemented |
 | validation | [validation/validation](validation/validation.md) | Validation feature map: rules, validation result and focus-aware validator | — |
 | validation | [validation/validators](validation/validators.md) | Validation result, focus-aware validator, text rules (required, length) and composition; locale only when a rule is built | Implemented |

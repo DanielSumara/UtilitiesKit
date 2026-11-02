@@ -1,7 +1,7 @@
 # Wall clock — implementation plan
 Spec: UtilitiesKit/docs/specs/clock/wall-clock.md
 Repo: UtilitiesKit
-Status: In progress
+Status: Done
 Run base: d3c1c13a4a2283b9310964ea5465747461fd5c5a
 Depends on: —
 

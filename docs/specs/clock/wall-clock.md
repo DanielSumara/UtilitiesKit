@@ -1,5 +1,5 @@
 # Wall clock
-Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: clock · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
+Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: clock · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
 
 ## Goal
 The wall-clock contract a Core injects instead of calling `Date()`: the current instant and a stream of time changes that may move today. Next to it, one converter configured with a time zone gives an instant's Gregorian calendar date and weekday, and a date's first instant; a date is either right or absent, never a neighbouring day (BR-5).
@@ -86,3 +86,4 @@ A converter is for Europe/Warsaw unless a check gives another time zone; instant
 ## Changelog
 - 2026-11-02 Drafted from the placeholder: `WallClock` with `now()` and `timeChanges()`, `CalendarDate` as a UtilitiesKit value, `CalendarDateConverter` with `.autoupdatingCurrent` fallbacks (Q-1, Q-2) (create-spec)
 - 2026-11-02 The converter is Gregorian and takes a time zone only, AC-2 removed (Q-3); a date the time zone skipped gives `nil`; owners: README and index rows left to the workflow, `HomeBudgetApps/CLAUDE.md` › Structure added (review round 1); Approved after revalidation (review round 1)
+- 2026-11-02 Implemented: [plan](../../plans/clock/wall-clock.md), d3c1c13..fc00914
