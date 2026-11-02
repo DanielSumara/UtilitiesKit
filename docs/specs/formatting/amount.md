@@ -1,5 +1,5 @@
 # Amount
-Status: Draft · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
+Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
 
 ## Goal
 Amounts typed by a user and the currencies they are in: one preconfigured `AmountFormatter` turns typed text into a `Decimal` for an ISO 4217 code, with a comma or a dot as the decimal separator and optional spaces between thousands, and gives a currency's display-ready symbol and localized name in its locale. An amount is either exactly what was typed or absent: never rounded, never guessed (BR-2, BR-3). Fraction digits come from the currency, not from the caller (Q-1).
@@ -51,9 +51,9 @@ Amounts typed by a user and the currencies they are in: one preconfigured `Amoun
   - whitespace and newlines around it are ignored;
   - a whole part of ASCII digits, either plain ("1234") or grouped: one to three digits, then groups of exactly three digits each after one grouping space ("1 234", "12 345 678") (Q-2);
   - then optionally one decimal separator, a comma or a dot, followed by ASCII digits with no spaces; either part may be empty but not both, so ",5" is 0.5 and "5," is 5;
-  - no sign, letter, currency symbol, second separator, exponent or other character (Q-3). So "1,234" is 1.234 and "1.234,5" is `nil` in every locale.
-- BR-3 An amount keeps every digit typed: never rounded or truncated. Its fraction digits, trailing zeros not counted, are at most the currency's from Foundation's currency data (PLN, EUR, USD and GBP 2, JPY 0, KWD 3; this data may differ from ISO 4217's minor unit), otherwise `nil` (Q-4). Text with more than 38 significant digits, which `Decimal` can't hold exactly, gives `nil`. Leading zeros are allowed and zero is an amount.
-- BR-4 A known currency code is three uppercase ASCII letters in Foundation's list of ISO currency codes. For any other code ("XYZ", "pln", "PL", "") each output gives `nil`, with no fallback.
+  - no sign, letter, currency symbol, second separator, exponent or other character (Q-3). So "1,234" is 1.234 for a currency with three fraction digits, while PLN refuses it (BR-3), and "1.234,5" is `nil` in every locale.
+- BR-3 An amount keeps every digit typed: never rounded or truncated. Its fraction digits, trailing zeros not counted, are at most the currency's from Foundation's currency data (PLN, EUR, USD and GBP 2, JPY 0, KWD 3; this data may differ from ISO 4217's minor unit), otherwise `nil` (Q-4). Text with more than 38 significant digits, which `Decimal` can't always hold exactly, gives `nil`. Leading zeros are allowed and zero is an amount.
+- BR-4 A known currency code is three uppercase ASCII letters in Foundation's `Locale.Currency.isoCurrencies`. For any other code ("XYZ", "pln", "PL", "") each output gives `nil`, with no fallback.
 - BR-5 The symbol is the formatter's locale's symbol for the code, from locale data: "zł", "€", "USD", "GBP" in pl_PL; "PLN", "€", "US$", "£" in en_GB for PLN, EUR, USD and GBP.
 - BR-6 The name is the formatter's locale's name for the code, from locale data and as the locale writes it, with no change of case: "złoty polski", "euro", "dolar amerykański", "funt szterling" in pl_PL; "Polish Zloty", "Euro", "US Dollar", "British Pound" in en_GB.
 - BR-7 The sources import Foundation only, live under `Sources/UtilitiesKit/Formatting`, and follow the repo rules: one type per file, a file named after its type, public access on the product's API, and no comments. No package dependency, product, resource or localization is added, and no money or amount type enters the package: the formatter takes and returns `String` and `Decimal`.
@@ -86,3 +86,4 @@ A formatter is Polish (pl_PL) and the code PLN unless a check gives another.
 
 ## Changelog
 - 2026-11-02 Drafted from the placeholder: one `AmountFormatter` with `amount(from:isoCode:)`, `currencySymbol(isoCode:)` and `currencyName(isoCode:)`; fraction digits from the currency and counted without trailing zeros; grouping spaces accepted, no sign (Q-1–Q-4) (create-spec)
+- 2026-11-02 Revalidated: the known-code list named as `Locale.Currency.isoCurrencies` (BR-4), the "1,234" example tied to BR-3 (BR-2) and the 38-digit reason corrected (BR-3); Approved (review-spec round 2)
