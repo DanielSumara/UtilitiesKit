@@ -2,7 +2,7 @@
 Level: index · Repo: UtilitiesKit · Module: UtilitiesKit
 
 ## Goal
-Time for the apps without calling `Date()`: a wall-clock contract an app injects, and calendar dates of its instants in a calendar and time zone.
+Time for the apps without calling `Date()`: a wall-clock contract an app injects, and Gregorian calendar dates of its instants in a time zone.
 
 ## Glossary
 | PL | EN | Meaning |
@@ -12,6 +12,6 @@ Time for the apps without calling `Date()`: a wall-clock contract an app injects
 ## Specs
 | Spec | Level | Scope | Mockup | Status |
 |---|---|---|---|---|
-| [clock/wall-clock](wall-clock.md) | capability | `WallClock` (now, time changes); `CalendarDateConverter`: an instant's `CalendarDate` and weekday, a date's start instant, in a calendar and time zone | — | Draft |
+| [clock/wall-clock](wall-clock.md) | capability | `WallClock` (now, time changes); `CalendarDateConverter`: an instant's Gregorian `CalendarDate` and weekday, a date's start instant, in a time zone | — | Approved |
 
 ## Later
