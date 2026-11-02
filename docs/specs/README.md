@@ -11,5 +11,9 @@ A spec covers one screen or one capability of one feature; behavior spanning two
 | testing | [testing/test-utilities](testing/test-utilities.md) | TestUtilitiesKit product: language-keyed `match` on the test plan's Polish and English configurations, Difference diffs | Implemented |
 | formatting | [formatting/formatting](formatting/formatting.md) | Formatting feature map: date text in a locale, calendar and time zone, with a process fallback | — |
 | formatting | [formatting/month-title](formatting/month-title.md) | `DisplayDateFormatter`: month and year as one title in a locale, calendar and time zone, first character capitalized | Implemented |
+| formatting | formatting/calendar-names | `DisplayDateFormatter`: weekday names in the locale's week order, standalone month names | Not started |
+| formatting | formatting/amount | Parsing typed amounts with a comma or a dot; currency symbol and localized name | Not started |
+| clock | [clock/clock](clock/clock.md) | Clock feature map: wall-clock contract and calendar dates of instants | — |
+| clock | clock/wall-clock | Wall-clock contract; an instant's calendar date and weekday, a date's start instant, in a calendar and time zone | Not started |
 | validation | [validation/validation](validation/validation.md) | Validation feature map: rules, validation result and focus-aware validator | — |
 | validation | [validation/validators](validation/validators.md) | Validation result, focus-aware validator, text rules (required, length) and composition; locale only when a rule is built | Implemented |
