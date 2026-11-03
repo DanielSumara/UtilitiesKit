@@ -45,4 +45,19 @@ internal struct DisplayDateFormatterCalendarNamesTests {
         #expect(names.map(\.weekday) == [4, 5, 6, 7, 1, 2, 3])
         #expect(names.first?.name == "środa")
     }
+
+    @Test func `AC-4 month names are standalone wide in month order`() {
+        let polish = formatter("pl_PL").monthNames
+        #expect(polish.count == 12)
+        #expect(polish.first == "styczeń")
+        #expect(polish.last == "grudzień")
+        #expect(polish.allSatisfy { $0.first?.isLowercase == true })
+        let english = formatter("en_US").monthNames
+        #expect(english == [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ])
+        #expect(english.allSatisfy { $0.first?.isUppercase == true })
+        #expect(formatter("ja_JP").monthNames == (1...12).map { "\($0)月" })
+    }
 }
