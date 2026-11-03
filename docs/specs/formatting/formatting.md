@@ -14,7 +14,7 @@ Locale-aware text for the apps: dates, starting with the month title, and amount
 | Spec | Level | Scope | Mockup | Status |
 |---|---|---|---|---|
 | [formatting/month-title](month-title.md) | capability | Month and year as one title in a locale, calendar and time zone, with a process fallback | — | Implemented |
-| formatting/calendar-names | capability | Weekday names in the locale's week order and standalone month names | — | Not started |
+| [formatting/calendar-names](calendar-names.md) | capability | Weekday names with their weekday numbers in the locale's week order and standalone month names, as the locale writes them | — | Draft |
 | [formatting/amount](amount.md) | capability | `AmountFormatter`: typed amounts for a currency code with a comma or a dot and grouping spaces; currency symbol and localized name | — | Implemented |
 
 ## Later
