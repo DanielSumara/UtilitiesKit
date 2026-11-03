@@ -1,5 +1,5 @@
 # Calendar names
-Status: Draft · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
+Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
 
 ## Goal
 The names a picker offers, from the same preconfigured `DisplayDateFormatter`: the seven weekdays in the order the locale's calendar starts its week, each paired with the weekday it names, and the standalone month names. The formatter's locale and calendar decide them, not copy, and each name is exactly as the locale writes it (Q-2), so the Reminder form's Execution pickers are display-ready (BR-2, BR-3, BR-4).
@@ -67,7 +67,7 @@ A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives 
 - AC-3 Given a formatter for ja_JP, then the names are "日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日" with the weekdays 1...7 (BR-2, BR-3).
 - AC-4 Given the Polish formatter, when `monthNames` is read, then it has 12 entries, element 0 "styczeń" and element 11 "grudzień", each starting with a lowercase letter; given en_US, then "January" through "December" with capital letters; given ja_JP, then "1月" through "12月" (BR-4).
 - AC-5 Given the Polish formatter with time zone Pacific/Kiritimati (UTC+14), and again with Pacific/Pago_Pago (UTC−11), when both outputs are read, then they equal those of the Europe/Warsaw formatter, whatever the process time zone (BR-5).
-- AC-6 Given `DisplayDateFormatter()` with no arguments, when both outputs are read, then they follow the process locale of the test plan's configurations: in Polish (pl, PL) the first entry is (2, "poniedziałek") and the first month "styczeń", in English (en, GB) (2, "Monday") and "January" (BR-5).
+- AC-6 Given `DisplayDateFormatter()` with no arguments, when both outputs are read, then they follow the process locale of the test plan's configurations: in Polish (pl, PL) the entry for weekday 2 is named "poniedziałek" and the first month "styczeń", in English (en, GB) "Monday" and "January"; the order is not checked here, as a first-weekday preference set on the machine is kept (BR-5, Q-3).
 - AC-8 Given a formatter for pl_PL, en_GB, ja_JP, ar_SA and hi_IN, then `weekdayNames` always has seven entries with distinct weekdays 1...7 and non-empty names, and every Gregorian `monthNames` has 12 non-empty entries (BR-2, BR-3, BR-4).
 - AC-9 (code review) Given `DisplayDateFormatter`, then `weekdayNames` and `monthNames` are public computed properties derived from the stored locale, calendar and time zone with no new stored state; given `WeekdayName.swift`, then `WeekdayName` is a public `Hashable`, `Sendable` struct with `weekday: Int`, `name: String` and a public `init(weekday:name:)` (Data, BR-1, BR-2, BR-6).
 - AC-10 (code review) Given this increment's sources, then they import Foundation only, hold no copy, String Catalog or resource, and read no `Date()`, `Locale.current`, `Calendar.current` or `TimeZone.current`; no package dependency or product is added (BR-1, BR-6).
@@ -80,3 +80,4 @@ A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives 
 
 ## Changelog
 - 2026-11-03 Drafted from the placeholder: weekday names paired with their weekday numbers in the locale's week order through `WeekdayName`, standalone month names, both as the locale writes them; parsing names back, short names and other date outputs deferred (Q-1, Q-2) (create-spec)
+- 2026-11-03 AC-6 checks names by weekday number, not the first entry, so a machine's first-weekday preference cannot fail it; approved (review-spec revalidation)
