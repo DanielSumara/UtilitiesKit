@@ -1,5 +1,5 @@
 # Calendar names
-Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
+Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
 
 ## Goal
 The names a picker offers, from the same preconfigured `DisplayDateFormatter`: the seven weekdays in the order the locale's calendar starts its week, each paired with the weekday it names, and the standalone month names. The formatter's locale and calendar decide them, not copy, and each name is exactly as the locale writes it (Q-2), so the Reminder form's Execution pickers are display-ready (BR-2, BR-3, BR-4).

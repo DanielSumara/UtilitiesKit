@@ -11,7 +11,7 @@ A spec covers one screen or one capability of one feature; behavior spanning two
 | testing | [testing/test-utilities](testing/test-utilities.md) | TestUtilitiesKit product: language-keyed `match` on the test plan's Polish and English configurations, Difference diffs | Implemented |
 | formatting | [formatting/formatting](formatting/formatting.md) | Formatting feature map: date text and typed amounts in a locale, with a process fallback | — |
 | formatting | [formatting/month-title](formatting/month-title.md) | `DisplayDateFormatter`: month and year as one title in a locale, calendar and time zone, first character capitalized | Implemented |
-| formatting | [formatting/calendar-names](formatting/calendar-names.md) | `DisplayDateFormatter`: seven weekday names paired with their weekday numbers in the locale's week order, standalone month names | Approved |
+| formatting | [formatting/calendar-names](formatting/calendar-names.md) | `DisplayDateFormatter`: seven weekday names paired with their weekday numbers in the locale's week order, standalone month names | Planned |
 | formatting | [formatting/amount](formatting/amount.md) | `AmountFormatter`: typed amounts for a currency code (comma or dot, grouping spaces, the currency's fraction digits); currency symbol and localized name | Implemented |
 | clock | [clock/clock](clock/clock.md) | Clock feature map: wall-clock contract and calendar dates of instants | — |
 | clock | [clock/wall-clock](clock/wall-clock.md) | `WallClock` (now, time changes); `CalendarDateConverter`: an instant's Gregorian `CalendarDate` and weekday, a date's start instant, in a time zone | Implemented |
