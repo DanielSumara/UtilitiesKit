@@ -19,18 +19,28 @@ public struct DisplayDateFormatter: Sendable {
         guard (1...12).contains(month), (1...9999).contains(year) else {
             return nil
         }
-        var zonedCalendar = calendar
-        zonedCalendar.timeZone = timeZone
-        zonedCalendar.locale = locale
+        let zonedCalendar = self.zonedCalendar
         guard let date = zonedCalendar.date(from: DateComponents(year: year, month: month, day: 1)) else {
             return nil
         }
-        let formatter = DateFormatter()
-        formatter.locale = locale
-        formatter.calendar = zonedCalendar
-        formatter.timeZone = timeZone
+        let formatter = makeFormatter(calendar: zonedCalendar)
         formatter.setLocalizedDateFormatFromTemplate("yLLLL")
         return capitalizingFirstCharacter(of: formatter.string(from: date))
+    }
+
+    internal var zonedCalendar: Calendar {
+        var zonedCalendar = calendar
+        zonedCalendar.timeZone = timeZone
+        zonedCalendar.locale = locale
+        return zonedCalendar
+    }
+
+    internal func makeFormatter(calendar: Calendar) -> DateFormatter {
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.calendar = calendar
+        formatter.timeZone = timeZone
+        return formatter
     }
 
     private func capitalizingFirstCharacter(of title: String) -> String {
