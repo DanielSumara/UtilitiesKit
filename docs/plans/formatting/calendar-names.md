@@ -1,8 +1,8 @@
 # Calendar names — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/calendar-names.md
 Repo: UtilitiesKit
-Status: Ready
-Run base: —
+Status: Done
+Run base: b1fd1ad3095ac9e2030ef70a3cb4647c842228a4
 Depends on: —
 
 ## Slices
@@ -71,10 +71,10 @@ Depends on: —
 ## Progress
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
-| S1 | Pending | — | — | — |
-| S2 | Pending | — | — | — |
-| S3 | Pending | — | — | — |
-| S4 | Pending | — | — | — |
+| S1 | Done | b1fd1ad | 34487ea | 0 fixed / 0 rejected |
+| S2 | Done | 34487ea | db5c4fe | 0 fixed / 0 rejected |
+| S3 | Done | db5c4fe | d9808c1 | 0 fixed / 0 rejected |
+| S4 | Done | d9808c1 | e9e402b | 0 fixed / 0 rejected |
 
 ## Open questions
 - None

@@ -1,5 +1,5 @@
 # Calendar names
-Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
+Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
 
 ## Goal
 The names a picker offers, from the same preconfigured `DisplayDateFormatter`: the seven weekdays in the order the locale's calendar starts its week, each paired with the weekday it names, and the standalone month names. The formatter's locale and calendar decide them, not copy, and each name is exactly as the locale writes it (Q-2), so the Reminder form's Execution pickers are display-ready (BR-2, BR-3, BR-4).
@@ -81,3 +81,4 @@ A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives 
 ## Changelog
 - 2026-11-03 Drafted from the placeholder: weekday names paired with their weekday numbers in the locale's week order through `WeekdayName`, standalone month names, both as the locale writes them; parsing names back, short names and other date outputs deferred (Q-1, Q-2) (create-spec)
 - 2026-11-03 AC-6 checks names by weekday number, not the first entry, so a machine's first-weekday preference cannot fail it; approved (review-spec revalidation)
+- 2026-11-03 Implemented: [plan](../../plans/formatting/calendar-names.md), b1fd1ad..84840ff
