@@ -1,9 +1,9 @@
 import Foundation
 
 public struct DisplayDateFormatter: Sendable {
-    private let locale: Locale
-    private let calendar: Calendar
-    private let timeZone: TimeZone
+    internal let locale: Locale
+    internal let calendar: Calendar
+    internal let timeZone: TimeZone
 
     public init(
         locale: Locale = .autoupdatingCurrent,
