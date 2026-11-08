@@ -22,7 +22,7 @@ extension DisplayDateFormatter {
         var gregorian = Calendar(identifier: .gregorian)
         gregorian.timeZone = .gmt
         let components = DateComponents(year: year, month: month, day: day)
-        guard (1...9999).contains(year), (1...12).contains(month),
+        guard (1583...9999).contains(year), (1...12).contains(month),
               components.isValidDate(in: gregorian),
               let date = gregorian.date(from: components) else {
             return nil

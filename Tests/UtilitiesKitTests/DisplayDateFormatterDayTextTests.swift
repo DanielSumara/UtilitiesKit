@@ -55,6 +55,8 @@ internal struct DisplayDateFormatterDayTextTests {
         let polish = try formatter("pl_PL")
         #expect(polish.abbreviatedWeekday(year: 2028, month: 2, day: 29) == "wt.")
         #expect(polish.fullDate(year: 2028, month: 2, day: 29) == "wtorek, 29 lutego 2028")
+        #expect(polish.abbreviatedWeekday(year: 1583, month: 1, day: 1) == "sob.")
+        #expect(polish.fullDate(year: 1583, month: 1, day: 1) == "sobota, 1 stycznia 1583")
         let invalid = [
             DateComponents(year: 2026, month: 2, day: 29),
             DateComponents(year: 2026, month: 4, day: 31),
@@ -63,6 +65,9 @@ internal struct DisplayDateFormatterDayTextTests {
             DateComponents(year: 2026, month: 0, day: 15),
             DateComponents(year: 2026, month: 13, day: 15),
             DateComponents(year: 0, month: 1, day: 1),
+            DateComponents(year: 1582, month: 10, day: 15),
+            DateComponents(year: 1582, month: 12, day: 31),
+            DateComponents(year: 1500, month: 2, day: 29),
             DateComponents(year: 10000, month: 1, day: 1)
         ]
         for date in invalid {
