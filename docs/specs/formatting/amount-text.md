@@ -1,5 +1,5 @@
 # Amount text
-Status: Draft · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount
+Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount
 
 ## Goal
 An amount (`Decimal`) and an ISO 4217 code as display text in the `AmountFormatter`'s locale: the locale's own currency format from Foundation's locale data (symbol, its position, separators, grouping, minus sign), with exactly the currency's fraction digits. The text is what the locale writes, not a house style (Q-1); extra fraction digits are rounded half away from zero (Q-2).
@@ -33,7 +33,7 @@ An amount (`Decimal`) and an ISO 4217 code as display text in the `AmountFormatt
 ## Rules
 - BR-1 The text reads only the formatter's locale and Foundation's locale and currency data (formatting/amount BR-1): the same input gives the same text on every call, and `AmountFormatter()` follows the process language.
 - BR-2 A code that isn't known by formatting/amount BR-4 ("XYZ", "pln", "PL", "") gives `nil`, with no fallback.
-- BR-3 The text is the locale's currency format exactly as Foundation writes it for the code, with no character changed, added or removed (Q-1): the locale's symbol (formatting/amount BR-5) and its position, the spaces, the decimal separator, the grouping separator and when grouping starts. Polish: "120,00 zł", "2100,00 zł", "12 345,50 zł", a no-break space (U+00A0) between digit groups and before the symbol, no grouping below five whole digits. British English: "PLN 120.00", "PLN 2,100.00", "€120.00", "US$120.00", "£120.00", a no-break space after a letter symbol.
+- BR-3 The text is the locale's currency format exactly as Foundation writes it for the code and the amount rounded by BR-4 and BR-5, with no character changed, added or removed (Q-1): the locale's symbol (formatting/amount BR-5) and its position, the spaces, the decimal separator, the grouping separator and when grouping starts. Polish: "120,00 zł", "2100,00 zł", "12 345,50 zł", a no-break space (U+00A0) between digit groups and before the symbol, no grouping below five whole digits. British English: "PLN 120.00", "PLN 2,100.00", "€120.00", "US$120.00", "£120.00", a no-break space after a letter symbol.
 - BR-4 The text has exactly the currency's fraction digits, the same as formatting/amount BR-3's maximum, trailing zeros written: "120,00 zł", "120 JPY", "120,000 KWD" in Polish. An amount with more fraction digits is rounded to the nearest, a half away from zero (Q-2): 2.675 PLN is "2,68 zł", 0.005 PLN "0,01 zł". Every whole digit is kept exactly, up to `Decimal`'s 38 significant digits, with no conversion through a binary floating-point number.
 - BR-5 A negative amount takes the locale's minus sign where its currency format puts it: "-120,00 zł", "-PLN 120.00". An amount that rounds to zero is written as zero, without a sign: -0.004 PLN is "0,00 zł".
 - BR-6 Sources follow formatting/amount BR-7. Owners are updated in the same change: `UtilitiesKit/README.md`'s status line says `AmountFormatter` also writes amount text; `docs/specs/README.md` and `docs/specs/formatting/formatting.md` carry the formatting/amount-text row in sync with the spec's status.
@@ -49,7 +49,7 @@ A formatter is Polish (pl_PL) and the code PLN unless a check gives another. "�
 - AC-3 Given 120, when it is written for EUR, USD and GBP, then it is "120,00␣€", "120,00␣USD" and "120,00␣GBP" by the Polish formatter and "€120.00", "US$120.00" and "£120.00" by the en_GB formatter (BR-3).
 - AC-4 Given the Polish formatter, when 0 and 120.5 are written, then they are "0,00␣zł" and "120,50␣zł"; 120 for JPY is "120␣JPY" and for KWD "120,000␣KWD"; given en_GB, 120 for JPY is "JP¥120" (BR-4).
 - AC-5 Given the Polish formatter, when 2.675, 0.005, 0.015 and 0.004 are written, then they are "2,68␣zł", "0,01␣zł", "0,02␣zł" and "0,00␣zł"; 1234.5 for JPY is "1235␣JPY" and 1.2345 for KWD "1,235␣KWD" (BR-4).
-- AC-6 Given the Polish formatter, when 12345678901234567.89 is written, then it is "12␣345␣678␣901␣234␣567,89␣zł"; and 99999999999999999999999999999999999999 is written with all 38 nines followed by ",00␣zł" (BR-4).
+- AC-6 Given the Polish formatter, when 12345678901234567.89 is written, then it is "12␣345␣678␣901␣234␣567,89␣zł"; and 99999999999999999999999999999999999999 is "99" followed by twelve "␣999" groups and ",00␣zł" (BR-3, BR-4).
 - AC-7 Given the Polish formatter, when -120, -0.005 and -0.004 are written, then they are "-120,00␣zł", "-0,01␣zł" and "0,00␣zł"; given en_GB, -120 and -0.004 are "-PLN␣120.00" and "PLN␣0.00" (BR-5).
 - AC-8 Given the Polish formatter, when 120 is written for "XYZ", "pln", "PL" and "", then each is `nil` (BR-2).
 - AC-9 Given `AmountFormatter()` with no argument, when 120 PLN is written, then it matches the process language: "120,00␣zł" when `Locale.current`'s language is Polish, "PLN␣120.00" when it is English (BR-1).
@@ -62,3 +62,4 @@ A formatter is Polish (pl_PL) and the code PLN unless a check gives another. "�
 
 ## Changelog
 - 2026-11-08 Drafted from the placeholder: `AmountFormatter.text(for:isoCode:)` in the locale's own currency format, the currency's fraction digits rounded half away from zero, negatives signed and negative zero unsigned (Q-1, Q-2) (create-spec)
+- 2026-11-08 BR-3 writes the amount as rounded by BR-4 and BR-5 (Foundation alone writes -0.004 PLN as "-0,00 zł"); AC-6 spells out the 38-digit grouping; Approved (review-spec revalidation)
