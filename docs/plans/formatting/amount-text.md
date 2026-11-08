@@ -66,8 +66,8 @@ Depends on: —
 ## Progress
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
-| S1 | In progress | f3839a9 | — | — |
-| S2 | Pending | — | — | — |
+| S1 | Done | f3839a9 | 1b9cdc4 | 0 fixed / 0 rejected |
+| S2 | In progress | 1b9cdc4 | — | — |
 | S3 | Pending | — | — | — |
 
 ## Open questions

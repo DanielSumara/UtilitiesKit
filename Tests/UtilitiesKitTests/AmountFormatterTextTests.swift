@@ -14,6 +14,10 @@ internal struct AmountFormatterTextTests {
         return amounts.map { formatter.text(for: $0, isoCode: isoCode) }
     }
 
+    private func decimal(_ text: String) -> Decimal {
+        Decimal(string: text, locale: Locale(identifier: "en_US_POSIX")) ?? .nan
+    }
+
     @Test func `AC-1 Polish PLN amounts`() {
         #expect(
             texts([120, 2100, 12_345.5, 1_234_567.891], locale: "pl_PL") == [
@@ -55,6 +59,44 @@ internal struct AmountFormatterTextTests {
         #expect(texts([120], locale: "pl_PL", isoCode: "JPY") == ["120\u{00A0}JPY"])
         #expect(texts([120], locale: "pl_PL", isoCode: "KWD") == ["120,000\u{00A0}KWD"])
         #expect(texts([120], locale: "en_GB", isoCode: "JPY") == ["JP¥120"])
+    }
+
+    @Test func `AC-5 rounds half away from zero to the currency digits`() {
+        #expect(
+            texts(["2.675", "0.005", "0.015", "0.004"].map(decimal), locale: "pl_PL") == [
+                "2,68\u{00A0}zł",
+                "0,01\u{00A0}zł",
+                "0,02\u{00A0}zł",
+                "0,00\u{00A0}zł"
+            ]
+        )
+        #expect(texts([decimal("1234.5")], locale: "pl_PL", isoCode: "JPY") == ["1235\u{00A0}JPY"])
+        #expect(texts([decimal("1.2345")], locale: "pl_PL", isoCode: "KWD") == ["1,235\u{00A0}KWD"])
+    }
+
+    @Test func `AC-6 keeps all 38 significant digits`() {
+        let large = decimal("12345678901234567.89")
+        let maximum = decimal("99999999999999999999999999999999999999")
+        let groups = String(repeating: "\u{00A0}999", count: 12)
+        #expect(
+            texts([large, maximum], locale: "pl_PL") == [
+                "12\u{00A0}345\u{00A0}678\u{00A0}901\u{00A0}234\u{00A0}567,89\u{00A0}zł",
+                "99\(groups),00\u{00A0}zł"
+            ]
+        )
+    }
+
+    @Test func `AC-7 negatives and unsigned zero`() {
+        #expect(
+            texts([-120, decimal("-0.005"), decimal("-0.004")], locale: "pl_PL") == [
+                "-120,00\u{00A0}zł",
+                "-0,01\u{00A0}zł",
+                "0,00\u{00A0}zł"
+            ]
+        )
+        #expect(
+            texts([-120, decimal("-0.004")], locale: "en_GB") == ["-PLN\u{00A0}120.00", "PLN\u{00A0}0.00"]
+        )
     }
 
     @Test func `AC-8 unknown or malformed codes give nil`() {
