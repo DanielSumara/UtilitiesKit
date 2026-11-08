@@ -1,5 +1,5 @@
 # Day text
-Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
+Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
 
 ## Goal
 A Gregorian date as display text from the same preconfigured `DisplayDateFormatter`: its abbreviated weekday ("czw.", "Thu") and its full date with the weekday ("czwartek, 15 października 2026", "Thursday, 15 October 2026"), as the locale writes them. The date is always Gregorian, the apps' only date (Q-1); the text is either the requested day or absent, never a neighbouring day (BR-4).
@@ -73,3 +73,4 @@ A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives 
 - 2026-11-08 Drafted from the placeholder: abbreviated weekday and full date of a Gregorian date given as year, month and day, rendered in the formatter's locale and calendar as the locale writes them; `nil` for a date that does not exist (Q-1, Q-2) (create-spec)
 - 2026-11-08 AC-6 drops "whatever the process time zone": tests never change the process zone, its independence is AC-9's code review; Approved (review-spec revalidation)
 - 2026-11-08 Valid years narrowed from 1...9999 to 1583...9999, the platform's Gregorian calendar being Julian before 15 October 1582 (implement-increment final review F-2, Q-5); AC-5 gains the 1583 boundary and pre-1583 cases; back to Draft, then Approved (review-spec revalidation 2)
+- 2026-11-08 Implemented: [plan](../../plans/formatting/day-text.md), f0b1a7d..9910f06

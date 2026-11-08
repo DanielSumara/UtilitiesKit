@@ -1,7 +1,7 @@
 # Day text — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/day-text.md
 Repo: UtilitiesKit
-Status: In progress
+Status: Done
 Run base: f0b1a7debdbf4b71f51221673a435fcdbf154477
 Depends on: —
 
@@ -80,7 +80,7 @@ Depends on: —
 | S1 | Done | f0b1a7d | 3007a5d | 0 fixed / 0 rejected |
 | S2 | Done | 3007a5d | 32eb79f | 0 fixed / 0 rejected |
 | S3 | Done | 32eb79f | 8f3c64f | 0 fixed / 0 rejected |
-| S4 | Pending | — | — | — |
+| S4 | Done | caae5de | 9910f06 | 0 fixed / 0 rejected |
 
 ## Open questions
 - None
