@@ -1,7 +1,7 @@
 # Amount text — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/amount-text.md
 Repo: UtilitiesKit
-Status: In progress
+Status: Done
 Run base: f3839a992c64fe2afa3114b2a83d53af0df22440
 Depends on: —
 
@@ -68,7 +68,7 @@ Depends on: —
 |---|---|---|---|---|
 | S1 | Done | f3839a9 | 1b9cdc4 | 0 fixed / 0 rejected |
 | S2 | Done | 1b9cdc4 | 86afa21 | 0 fixed / 0 rejected |
-| S3 | In progress | 86afa21 | — | — |
+| S3 | Done | 86afa21 | ecb1e35 | 0 fixed / 0 rejected |
 
 ## Open questions
 - None

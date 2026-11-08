@@ -1,5 +1,5 @@
 # Amount text
-Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount
+Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount
 
 ## Goal
 An amount (`Decimal`) and an ISO 4217 code as display text in the `AmountFormatter`'s locale: the locale's own currency format from Foundation's locale data (symbol, its position, separators, grouping, minus sign), with exactly the currency's fraction digits. The text is what the locale writes, not a house style (Q-1); extra fraction digits are rounded half away from zero (Q-2).
@@ -63,3 +63,4 @@ A formatter is Polish (pl_PL) and the code PLN unless a check gives another. "�
 ## Changelog
 - 2026-11-08 Drafted from the placeholder: `AmountFormatter.text(for:isoCode:)` in the locale's own currency format, the currency's fraction digits rounded half away from zero, negatives signed and negative zero unsigned (Q-1, Q-2) (create-spec)
 - 2026-11-08 BR-3 writes the amount as rounded by BR-4 and BR-5 (Foundation alone writes -0.004 PLN as "-0,00 zł"); AC-6 spells out the 38-digit grouping; Approved (review-spec revalidation)
+- 2026-11-08 Implemented: [plan](../../plans/formatting/amount-text.md), f3839a9..ecb1e35
