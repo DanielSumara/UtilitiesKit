@@ -14,7 +14,7 @@ A spec covers one screen or one capability of one feature; behavior spanning two
 | formatting | [formatting/calendar-names](formatting/calendar-names.md) | `DisplayDateFormatter`: seven weekday names paired with their weekday numbers in the locale's week order, standalone month names | Implemented |
 | formatting | [formatting/amount](formatting/amount.md) | `AmountFormatter`: typed amounts for a currency code (comma or dot, grouping spaces, the currency's fraction digits); currency symbol and localized name | Implemented |
 | formatting | [formatting/amount-text](formatting/amount-text.md) | `AmountFormatter`: an amount and a currency code as text in the locale's own currency format, the currency's fraction digits rounded half away from zero | Implemented |
-| formatting | [formatting/day-text](formatting/day-text.md) | `DisplayDateFormatter`: a Gregorian date's abbreviated weekday and full date with weekday, as the locale writes them; `nil` for a date that does not exist | Planned |
+| formatting | [formatting/day-text](formatting/day-text.md) | `DisplayDateFormatter`: a Gregorian date's abbreviated weekday and full date with weekday, as the locale writes them; `nil` for a date that does not exist | Approved |
 | clock | [clock/clock](clock/clock.md) | Clock feature map: wall-clock contract and calendar dates of instants | — |
 | clock | [clock/wall-clock](clock/wall-clock.md) | `WallClock` (now, time changes); `CalendarDateConverter`: an instant's Gregorian `CalendarDate` and weekday, a date's start instant, in a time zone | Implemented |
 | validation | [validation/validation](validation/validation.md) | Validation feature map: rules, validation result and focus-aware validator | — |
