@@ -1,5 +1,5 @@
 # Day text
-Status: Draft · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
+Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
 
 ## Goal
 A Gregorian date as display text from the same preconfigured `DisplayDateFormatter`: its abbreviated weekday ("czw.", "Thu") and its full date with the weekday ("czwartek, 15 października 2026", "Thursday, 15 October 2026"), as the locale writes them. The date is always Gregorian, the apps' only date (Q-1); the text is either the requested day or absent, never a neighbouring day (BR-4).
@@ -58,7 +58,7 @@ A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives 
 - AC-3 Given a formatter for ja_JP, when asked for 15 October 2026, then "木" and "2026年10月15日 木曜日" (BR-2, BR-3).
 - AC-4 Given the Polish formatter, when asked for the abbreviated weekdays of 12 through 18 October 2026, then they are "pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz.", each starting with a lowercase letter (BR-2).
 - AC-5 Given the Polish formatter, when asked for 29 February 2028, then "wt." and "wtorek, 29 lutego 2028"; when asked for 29 February 2026, 31 April 2026, day 0 or 32 of October 2026, month 0 or 13 of 2026, or year 0 or 10000, then both outputs are `nil`, never a neighbouring day (BR-4).
-- AC-6 Given the Polish formatter with time zone Pacific/Kiritimati (UTC+14), and again with Pacific/Pago_Pago (UTC−11), when asked for 15 October 2026, then both outputs equal those of the Europe/Warsaw formatter, whatever the process time zone; given the Polish formatter with time zone Pacific/Apia, when asked for 30 December 2011, the day that zone skipped, then "pt." and "piątek, 30 grudnia 2011" (BR-4, BR-5).
+- AC-6 Given the Polish formatter with time zone Pacific/Kiritimati (UTC+14), and again with Pacific/Pago_Pago (UTC−11), when asked for 15 October 2026, then both outputs equal those of the Europe/Warsaw formatter; given the Polish formatter with time zone Pacific/Apia, when asked for 30 December 2011, the day that zone skipped, then "pt." and "piątek, 30 grudnia 2011" (BR-4, BR-5).
 - AC-7 Given a formatter for en_GB with a Buddhist calendar, when asked for 15 October 2026, then the full date is "Thursday, 15 October 2569 BE" and the abbreviated weekday "Thu": the Gregorian date rendered in the formatter's calendar (BR-4, Q-1).
 - AC-8 Given `DisplayDateFormatter()` with no arguments, when asked for 15 October 2026, then both outputs follow the process locale of the test plan's configurations: "czw." and "czwartek, 15 października 2026" in Polish (pl, PL), "Thu" and "Thursday, 15 October 2026" in English (en, GB) (BR-5).
 - AC-9 (code review) Given `DisplayDateFormatter`, then `abbreviatedWeekday(year:month:day:)` and `fullDate(year:month:day:)` are public methods returning `String?` as Data defines, derived from the stored locale and calendar with no new stored state, building the date in a Gregorian calendar and building and rendering it in GMT, never the stored time zone (Data, BR-1, BR-4).
@@ -71,3 +71,4 @@ A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives 
 
 ## Changelog
 - 2026-11-08 Drafted from the placeholder: abbreviated weekday and full date of a Gregorian date given as year, month and day, rendered in the formatter's locale and calendar as the locale writes them; `nil` for a date that does not exist (Q-1, Q-2) (create-spec)
+- 2026-11-08 AC-6 drops "whatever the process time zone": tests never change the process zone, its independence is AC-9's code review; Approved (review-spec revalidation)
