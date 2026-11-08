@@ -1,8 +1,8 @@
 # Day text — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/day-text.md
 Repo: UtilitiesKit
-Status: Ready
-Run base: —
+Status: In progress
+Run base: f0b1a7debdbf4b71f51221673a435fcdbf154477
 Depends on: —
 
 ## Slices
@@ -67,9 +67,9 @@ Depends on: —
 ## Progress
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
-| S1 | Pending | — | — | — |
-| S2 | Pending | — | — | — |
-| S3 | Pending | — | — | — |
+| S1 | Done | f0b1a7d | 3007a5d | 0 fixed / 0 rejected |
+| S2 | Done | 3007a5d | 32eb79f | 0 fixed / 0 rejected |
+| S3 | Done | 32eb79f | 8f3c64f | 0 fixed / 0 rejected |
 
 ## Open questions
-- None
+- Final review F-2: Foundation reads dates before 15 Oct 1582 as Julian; decision: narrow BR-4 to years 1583...9999 via /review-spec, then guard + AC-5 case. Plan stays In progress.

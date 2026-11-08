@@ -3,52 +3,56 @@ import Testing
 import UtilitiesKit
 
 internal struct DisplayDateFormatterDayTextTests {
-    private func formatter(_ identifier: String, calendarIdentifier: Calendar.Identifier = .gregorian) -> DisplayDateFormatter {
+    private func formatter(
+        _ identifier: String,
+        calendarIdentifier: Calendar.Identifier = .gregorian,
+        timeZoneIdentifier: String = "Europe/Warsaw"
+    ) throws -> DisplayDateFormatter {
         DisplayDateFormatter(
             locale: Locale(identifier: identifier),
             calendar: Calendar(identifier: calendarIdentifier),
-            timeZone: TimeZone(identifier: "Europe/Warsaw") ?? .gmt
+            timeZone: try #require(TimeZone(identifier: timeZoneIdentifier))
         )
     }
 
-    @Test func `AC-1 Polish abbreviated weekday and full date`() {
-        let polish = formatter("pl_PL")
+    @Test func `AC-1 Polish abbreviated weekday and full date`() throws {
+        let polish = try formatter("pl_PL")
         #expect(polish.abbreviatedWeekday(year: 2026, month: 10, day: 15) == "czw.")
         #expect(polish.fullDate(year: 2026, month: 10, day: 15) == "czwartek, 15 października 2026")
         #expect(polish.abbreviatedWeekday(year: 2026, month: 10, day: 1) == "czw.")
         #expect(polish.fullDate(year: 2026, month: 10, day: 1) == "czwartek, 1 października 2026")
     }
 
-    @Test func `AC-2 English regions write the full date their way`() {
-        let british = formatter("en_GB")
+    @Test func `AC-2 English regions write the full date their way`() throws {
+        let british = try formatter("en_GB")
         #expect(british.abbreviatedWeekday(year: 2026, month: 10, day: 15) == "Thu")
         #expect(british.fullDate(year: 2026, month: 10, day: 15) == "Thursday, 15 October 2026")
-        let american = formatter("en_US")
+        let american = try formatter("en_US")
         #expect(american.abbreviatedWeekday(year: 2026, month: 10, day: 15) == "Thu")
         #expect(american.fullDate(year: 2026, month: 10, day: 15) == "Thursday, October 15, 2026")
     }
 
-    @Test func `AC-3 Japanese abbreviated weekday and full date`() {
-        let japanese = formatter("ja_JP")
+    @Test func `AC-3 Japanese abbreviated weekday and full date`() throws {
+        let japanese = try formatter("ja_JP")
         #expect(japanese.abbreviatedWeekday(year: 2026, month: 10, day: 15) == "木")
         #expect(japanese.fullDate(year: 2026, month: 10, day: 15) == "2026年10月15日 木曜日")
     }
 
-    @Test func `AC-4 Polish weekdays 12 through 18 October 2026 start lowercase`() {
-        let polish = formatter("pl_PL")
+    @Test func `AC-4 Polish weekdays 12 through 18 October 2026 start lowercase`() throws {
+        let polish = try formatter("pl_PL")
         let names = (12...18).compactMap { polish.abbreviatedWeekday(year: 2026, month: 10, day: $0) }
         #expect(names == ["pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."])
         #expect(names.allSatisfy { $0.first?.isLowercase == true })
     }
 
-    @Test func `AC-7 Buddhist calendar renders the Gregorian date`() {
-        let buddhist = formatter("en_GB", calendarIdentifier: .buddhist)
+    @Test func `AC-7 Buddhist calendar renders the Gregorian date`() throws {
+        let buddhist = try formatter("en_GB", calendarIdentifier: .buddhist)
         #expect(buddhist.fullDate(year: 2026, month: 10, day: 15) == "Thursday, 15 October 2569 BE")
         #expect(buddhist.abbreviatedWeekday(year: 2026, month: 10, day: 15) == "Thu")
     }
 
-    @Test func `AC-5 leap day is valid and impossible dates give nil`() {
-        let polish = formatter("pl_PL")
+    @Test func `AC-5 leap day is valid and impossible dates give nil`() throws {
+        let polish = try formatter("pl_PL")
         #expect(polish.abbreviatedWeekday(year: 2028, month: 2, day: 29) == "wt.")
         #expect(polish.fullDate(year: 2028, month: 2, day: 29) == "wtorek, 29 lutego 2028")
         let invalid = [
@@ -71,24 +75,16 @@ internal struct DisplayDateFormatterDayTextTests {
     }
 
     @Test(arguments: ["Pacific/Kiritimati", "Pacific/Pago_Pago"])
-    func `AC-6 far time zones give the Warsaw text`(identifier: String) {
-        let warsaw = formatter("pl_PL")
-        let far = DisplayDateFormatter(
-            locale: Locale(identifier: "pl_PL"),
-            calendar: Calendar(identifier: .gregorian),
-            timeZone: TimeZone(identifier: identifier) ?? .gmt
-        )
+    func `AC-6 far time zones give the Warsaw text`(identifier: String) throws {
+        let warsaw = try formatter("pl_PL")
+        let far = try formatter("pl_PL", timeZoneIdentifier: identifier)
         #expect(far.abbreviatedWeekday(year: 2026, month: 10, day: 15) == warsaw.abbreviatedWeekday(year: 2026, month: 10, day: 15))
         #expect(far.fullDate(year: 2026, month: 10, day: 15) == warsaw.fullDate(year: 2026, month: 10, day: 15))
         #expect(far.fullDate(year: 2026, month: 10, day: 15) != nil)
     }
 
-    @Test func `AC-6 Apia skipped day keeps its own text`() {
-        let apia = DisplayDateFormatter(
-            locale: Locale(identifier: "pl_PL"),
-            calendar: Calendar(identifier: .gregorian),
-            timeZone: TimeZone(identifier: "Pacific/Apia") ?? .gmt
-        )
+    @Test func `AC-6 Apia skipped day keeps its own text`() throws {
+        let apia = try formatter("pl_PL", timeZoneIdentifier: "Pacific/Apia")
         #expect(apia.abbreviatedWeekday(year: 2011, month: 12, day: 30) == "pt.")
         #expect(apia.fullDate(year: 2011, month: 12, day: 30) == "piątek, 30 grudnia 2011")
     }
