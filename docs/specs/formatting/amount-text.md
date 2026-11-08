@@ -1,5 +1,5 @@
 # Amount text
-Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount
+Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount
 
 ## Goal
 An amount (`Decimal`) and an ISO 4217 code as display text in the `AmountFormatter`'s locale: the locale's own currency format from Foundation's locale data (symbol, its position, separators, grouping, minus sign), with exactly the currency's fraction digits. The text is what the locale writes, not a house style (Q-1); extra fraction digits are rounded half away from zero (Q-2).
