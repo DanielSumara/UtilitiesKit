@@ -1,7 +1,7 @@
 import Foundation
 
 public struct AmountFormatter: Sendable {
-    private let locale: Locale
+    let locale: Locale
 
     public init(locale: Locale = .autoupdatingCurrent) {
         self.locale = locale
