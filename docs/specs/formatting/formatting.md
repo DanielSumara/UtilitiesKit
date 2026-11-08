@@ -17,7 +17,7 @@ Locale-aware text for the apps: dates, starting with the month title, and amount
 | [formatting/calendar-names](calendar-names.md) | capability | Weekday names with their weekday numbers in the locale's week order and standalone month names, as the locale writes them | — | Implemented |
 | [formatting/amount](amount.md) | capability | `AmountFormatter`: typed amounts for a currency code with a comma or a dot and grouping spaces; currency symbol and localized name | — | Implemented |
 | [formatting/amount-text](amount-text.md) | capability | `AmountFormatter`: an amount and a currency code as text in the locale's own currency format, the currency's fraction digits rounded half away from zero | — | Implemented |
-| [formatting/day-text](day-text.md) | capability | A date's abbreviated weekday and full date with weekday in a locale, calendar and time zone | — | Not started |
+| [formatting/day-text](day-text.md) | capability | A Gregorian date's abbreviated weekday and full date with weekday, as the locale writes them | — | Draft |
 
 ## Later
 - Other date outputs (short date, date and time) and parsing date strings in several formats: each arrives with the first spec that needs it (month-title Q-1, Q-3)
