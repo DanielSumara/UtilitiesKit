@@ -1,8 +1,8 @@
 # Day and month text — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/day-month-text.md
 Repo: UtilitiesKit
-Status: Ready
-Run base: —
+Status: Done
+Run base: 8f24e6a33242a7b1e298604a81541c88350158f7
 Depends on: —
 
 ## Slices
@@ -57,8 +57,8 @@ Depends on: —
 ## Progress
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
-| S1 | Pending | — | — | — |
-| S2 | Pending | — | — | — |
+| S1 | Done | 8f24e6a | d568e48 | 0 fixed / 0 rejected |
+| S2 | Done | d568e48 | d5f142d | 0 fixed / 0 rejected |
 
 ## Open questions
 - None
