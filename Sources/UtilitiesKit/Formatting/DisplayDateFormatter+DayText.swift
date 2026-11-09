@@ -18,7 +18,7 @@ extension DisplayDateFormatter {
         return formatter.string(from: date)
     }
 
-    private func gregorianDate(year: Int, month: Int, day: Int) -> (Date, DateFormatter)? {
+    internal func gregorianDate(year: Int, month: Int, day: Int) -> (Date, DateFormatter)? {
         var gregorian = Calendar(identifier: .gregorian)
         gregorian.timeZone = .gmt
         let components = DateComponents(year: year, month: month, day: day)
