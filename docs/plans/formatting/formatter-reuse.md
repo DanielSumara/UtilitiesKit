@@ -1,8 +1,8 @@
 # Formatter reuse — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/formatter-reuse.md
 Repo: UtilitiesKit
-Status: Ready
-Run base: —
+Status: Done
+Run base: cf8d63dc6ac26e167e6dd81177999c5c0bcba571
 Depends on: —
 
 ## Slices
@@ -79,10 +79,10 @@ Depends on: —
 ## Progress
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
-| S1 | Pending | — | — | — |
-| S2 | Pending | — | — | — |
-| S3 | Pending | — | — | — |
-| S4 | Pending | — | — | — |
+| S1 | Done | cf8d63d | 4eb4b8a (+ review fix) | 1 fixed / 0 rejected |
+| S2 | Done | 1709f72 | c0cbfb2 | 0 fixed / 0 rejected |
+| S3 | Done | c0cbfb2 | df90a6a (+ review fix) | 1 fixed / 0 rejected |
+| S4 | Done | 3f1ea06 | 3f1ea06 | docs only; AC-8, AC-9 manual pending |
 
 Rebuild time (AC-9): before —, after —
 

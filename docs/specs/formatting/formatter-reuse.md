@@ -1,5 +1,5 @@
 # Formatter reuse
-Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/day-text, formatting/day-month-text, formatting/amount, formatting/amount-text
+Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/day-text, formatting/day-month-text, formatting/amount, formatting/amount-text
 
 ## Goal
 A `DisplayDateFormatter` or `AmountFormatter` builds each Foundation formatter it needs once and reuses it on every later call, so a list that formats a date and an amount per row pays the setup once. Today a new `DateFormatter` per `fullDate` and `abbreviatedWeekday` call is most of a 2.7 s Schedule rebuild (HomeBudgetApps `docs/pitfalls/unit-test-duration.md`). Every output stays as the formatting specs define it.
@@ -68,3 +68,4 @@ A date formatter is Polish (pl_PL), Gregorian and Europe/Warsaw, an amount forma
 ## Changelog
 - 2026-11-12 Drafted from the placeholder: each Foundation formatter created once per instance and reused, outputs unchanged, safe for concurrent calls; fallbacks keep Foundation's autoupdating behavior (Q-1); reuse verified manually (Q-2) (create-spec)
 - 2026-11-12 Review round 1: reused formatters are not stored configuration (BR-1), only known currency codes reused (BR-1, Data), no Changelog notes in sibling specs (BR-6, AC-13); Approved (review-spec)
+- 2026-11-12 Implemented: [plan](../../plans/formatting/formatter-reuse.md), cf8d63d..3f1ea06
