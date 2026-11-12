@@ -2,20 +2,18 @@ import Foundation
 
 public struct AmountFormatter: Sendable {
     let locale: Locale
+    let store: AmountFormatterStore
 
     public init(locale: Locale = .autoupdatingCurrent) {
         self.locale = locale
+        store = AmountFormatterStore(locale: locale)
     }
 
     public func currencySymbol(isoCode: String) -> String? {
         guard isKnownCurrency(isoCode: isoCode) else {
             return nil
         }
-        let formatter = NumberFormatter()
-        formatter.locale = locale
-        formatter.numberStyle = .currency
-        formatter.currencyCode = isoCode
-        return formatter.currencySymbol
+        return store.symbol(isoCode: isoCode)
     }
 
     public func currencyName(isoCode: String) -> String? {

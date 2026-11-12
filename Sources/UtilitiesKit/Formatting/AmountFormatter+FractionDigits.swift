@@ -5,10 +5,6 @@ extension AmountFormatter {
         guard isKnownCurrency(isoCode: isoCode) else {
             return nil
         }
-        let formatter = NumberFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.numberStyle = .currency
-        formatter.currencyCode = isoCode
-        return formatter.maximumFractionDigits
+        return store.fractionDigits(isoCode: isoCode)
     }
 }
