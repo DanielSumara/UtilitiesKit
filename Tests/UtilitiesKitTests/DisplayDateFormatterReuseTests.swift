@@ -43,9 +43,22 @@ internal struct DisplayDateFormatterReuseTests {
         )
     }
 
+    private func perCall(_ identifier: String) throws -> Results {
+        Results(
+            fullDate15: try formatter(identifier).fullDate(year: 2026, month: 10, day: 15),
+            abbreviated15: try formatter(identifier).abbreviatedWeekday(year: 2026, month: 10, day: 15),
+            dayMonth15: try formatter(identifier).dayMonth(year: 2026, month: 10, day: 15),
+            monthTitle: try formatter(identifier).monthTitle(year: 2026, month: 10),
+            fullDate16: try formatter(identifier).fullDate(year: 2026, month: 10, day: 16),
+            weekdays: try formatter(identifier).weekdayNames.map(\.name),
+            abbreviated16: try formatter(identifier).abbreviatedWeekday(year: 2026, month: 10, day: 16),
+            months: try formatter(identifier).monthNames
+        )
+    }
+
     @Test func `AC-1 interleaved outputs equal a new formatter's`() throws {
         let reused = try interleaved(formatter("pl_PL"))
-        let fresh = try interleaved(formatter("pl_PL"))
+        let fresh = try perCall("pl_PL")
         #expect(reused == fresh)
         #expect(reused.fullDate15 == "czwartek, 15 października 2026")
         #expect(reused.abbreviated15 == "czw.")
@@ -70,7 +83,7 @@ internal struct DisplayDateFormatterReuseTests {
 
     @Test func `AC-5 en_GB outputs equal a new en_GB formatter's`() throws {
         let reused = try interleaved(formatter("en_GB"))
-        let fresh = try interleaved(formatter("en_GB"))
+        let fresh = try perCall("en_GB")
         #expect(reused == fresh)
         #expect(reused.fullDate15 == "Thursday, 15 October 2026")
         #expect(reused.abbreviated15 == "Thu")
@@ -79,8 +92,10 @@ internal struct DisplayDateFormatterReuseTests {
         #expect(reused.fullDate16 == "Friday, 16 October 2026")
         #expect(reused.weekdays.first == "Monday")
         #expect(reused.weekdays.last == "Sunday")
+        #expect(reused.weekdays.count == 7)
         #expect(reused.abbreviated16 == "Fri")
         #expect(reused.months.first == "January")
         #expect(reused.months.last == "December")
+        #expect(reused.months.count == 12)
     }
 }
