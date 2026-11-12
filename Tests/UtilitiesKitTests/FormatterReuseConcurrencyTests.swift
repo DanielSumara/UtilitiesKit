@@ -11,7 +11,7 @@ internal struct FormatterReuseConcurrencyTests {
         var abbreviated: [String?]
         var dayMonths: [String?]
         var monthTitle: String?
-        var weekdays: [String]
+        var weekdays: [WeekdayName]
         var months: [String]
     }
 
@@ -40,7 +40,7 @@ internal struct FormatterReuseConcurrencyTests {
             abbreviated: days.map { formatter.abbreviatedWeekday(year: 2026, month: 10, day: $0) },
             dayMonths: days.map { formatter.dayMonth(year: 2026, month: 10, day: $0) },
             monthTitle: formatter.monthTitle(year: 2026, month: 10),
-            weekdays: formatter.weekdayNames.map(\.name),
+            weekdays: formatter.weekdayNames,
             months: formatter.monthNames
         )
     }

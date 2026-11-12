@@ -5,7 +5,7 @@ import UtilitiesKit
 internal struct FormatterReuseCopyTests {
     private struct DateResults: Equatable {
         var texts: [String?]
-        var weekdays: [String]
+        var weekdays: [WeekdayName]
         var months: [String]
     }
 
@@ -33,7 +33,7 @@ internal struct FormatterReuseCopyTests {
         let dayMonth15 = formatter.dayMonth(year: 2026, month: 10, day: 15)
         let monthTitle = formatter.monthTitle(year: 2026, month: 10)
         let fullDate16 = formatter.fullDate(year: 2026, month: 10, day: 16)
-        let weekdays = formatter.weekdayNames.map(\.name)
+        let weekdays = formatter.weekdayNames
         let abbreviated16 = formatter.abbreviatedWeekday(year: 2026, month: 10, day: 16)
         let months = formatter.monthNames
         return DateResults(
@@ -53,7 +53,7 @@ internal struct FormatterReuseCopyTests {
                 try dateFormatter().fullDate(year: 2026, month: 10, day: 16),
                 try dateFormatter().abbreviatedWeekday(year: 2026, month: 10, day: 16)
             ],
-            weekdays: try dateFormatter().weekdayNames.map(\.name),
+            weekdays: try dateFormatter().weekdayNames,
             months: try dateFormatter().monthNames
         )
     }
