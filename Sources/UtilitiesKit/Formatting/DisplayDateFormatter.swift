@@ -2,8 +2,6 @@ import Foundation
 
 public struct DisplayDateFormatter: Sendable {
     internal let locale: Locale
-    internal let calendar: Calendar
-    internal let timeZone: TimeZone
     internal let store: DateFormatterStore
 
     public init(
@@ -12,8 +10,6 @@ public struct DisplayDateFormatter: Sendable {
         timeZone: TimeZone = .autoupdatingCurrent
     ) {
         self.locale = locale
-        self.calendar = calendar
-        self.timeZone = timeZone
         self.store = DateFormatterStore(locale: locale, calendar: calendar, timeZone: timeZone)
     }
 

@@ -21,6 +21,11 @@ internal struct FormatterReuseConcurrencyTests {
         var amounts: [Decimal?]
     }
 
+    private struct TaskResults: Equatable {
+        var date: DateResults
+        var amount: AmountResults
+    }
+
     private static func makeDateFormatter() throws -> DisplayDateFormatter {
         DisplayDateFormatter(
             locale: Locale(identifier: "pl_PL"),
@@ -53,30 +58,22 @@ internal struct FormatterReuseConcurrencyTests {
         )
     }
 
-    @Test func `AC-6 date formatter serves 100 concurrent tasks like a new formatter`() async throws {
-        let shared = try Self.makeDateFormatter()
-        let expected = Self.dateResults(try Self.makeDateFormatter())
-        let results = await withTaskGroup(of: DateResults.self) { group in
+    @Test func `AC-6 both formatters serve 100 concurrent tasks like new formatters`() async throws {
+        let sharedDate = try Self.makeDateFormatter()
+        let sharedAmount = Self.makeAmountFormatter()
+        let expectedDate = Self.dateResults(try Self.makeDateFormatter())
+        let expectedAmount = Self.amountResults(Self.makeAmountFormatter())
+        let results = await withTaskGroup(of: TaskResults.self) { group in
             for _ in 0..<Self.taskCount {
-                group.addTask { Self.dateResults(shared) }
+                group.addTask {
+                    TaskResults(date: Self.dateResults(sharedDate), amount: Self.amountResults(sharedAmount))
+                }
             }
             return await group.reduce(into: []) { $0.append($1) }
         }
         #expect(results.count == Self.taskCount)
-        #expect(results.allSatisfy { $0 == expected })
-        #expect(expected.monthTitle == "Październik 2026")
-    }
-
-    @Test func `AC-6 amount formatter serves 100 concurrent tasks like a new formatter`() async {
-        let shared = Self.makeAmountFormatter()
-        let expected = Self.amountResults(Self.makeAmountFormatter())
-        let results = await withTaskGroup(of: AmountResults.self) { group in
-            for _ in 0..<Self.taskCount {
-                group.addTask { Self.amountResults(shared) }
-            }
-            return await group.reduce(into: []) { $0.append($1) }
-        }
-        #expect(results.count == Self.taskCount)
-        #expect(results.allSatisfy { $0 == expected })
+        #expect(results.allSatisfy { $0.date == expectedDate })
+        #expect(results.allSatisfy { $0.amount == expectedAmount })
+        #expect(expectedDate.monthTitle == "Październik 2026")
     }
 }
