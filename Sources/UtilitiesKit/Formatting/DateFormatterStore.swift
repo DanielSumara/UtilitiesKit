@@ -5,6 +5,7 @@ internal final class DateFormatterStore: @unchecked Sendable {
         case monthTitle
         case weekdayNames
         case monthNames
+        case shortMonthNames
         case abbreviatedWeekday
         case fullDate
         case dayMonth
@@ -52,7 +53,7 @@ internal final class DateFormatterStore: @unchecked Sendable {
             let formatter = baseFormatter(calendar: zonedCalendar, timeZone: timeZone)
             formatter.setLocalizedDateFormatFromTemplate("yLLLL")
             return formatter
-        case .weekdayNames, .monthNames:
+        case .weekdayNames, .monthNames, .shortMonthNames:
             return baseFormatter(calendar: zonedCalendar, timeZone: timeZone)
         case .abbreviatedWeekday:
             let formatter = baseFormatter(calendar: renderingCalendar, timeZone: .gmt)
