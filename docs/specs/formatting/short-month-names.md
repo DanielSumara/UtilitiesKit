@@ -1,5 +1,5 @@
 # Short month names
-Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/formatter-reuse
+Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/formatter-reuse
 
 ## Goal
 The text a month grid needs, from the same preconfigured `DisplayDateFormatter`: the short standalone month names in month order ("sty"…"gru", "Jan"…"Dec") and a year on its own ("2026"), each exactly as the locale writes it, so the Month Picker's cells and year row are display-ready (HomeBudgetApps reminders/schedule-reminders/month-picker BR-5, AC-5). The year is either the requested one or absent, the same year the month title names.
@@ -72,3 +72,4 @@ A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives 
 ## Changelog
 - 2026-11-14 Drafted from the placeholder: `shortMonthNames` and `yearText(year:)` on `DisplayDateFormatter`, as the locale writes them, the year in the month title's range and calendar (create-spec)
 - 2026-11-14 Review round 1: AC-2 lists the twelve English names; Approved (review-spec)
+- 2026-11-14 Implemented: [plan](../../plans/formatting/short-month-names.md), 4422a5a76e0293e95214d718925bf947a9eaee79..a1e952dd4560a177a123df228dca580cf2304cb3

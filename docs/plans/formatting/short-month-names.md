@@ -1,7 +1,7 @@
 # Short month names — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/short-month-names.md
 Repo: UtilitiesKit
-Status: In progress
+Status: Done
 Run base: 4422a5a76e0293e95214d718925bf947a9eaee79
 Depends on: —
 
@@ -79,7 +79,7 @@ Depends on: —
 | S1 | Done | 4422a5a | d5e304b | 0 fixed / 0 rejected |
 | S2 | Done | d5e304b | 7ed9e1e | 0 fixed / 0 rejected |
 | S3 | Done | 7ed9e1e | c8c7a1b | 0 fixed / 0 rejected |
-| S4 | Pending | — | — | — |
+| S4 | Done | c8c7a1b | a1e952d | 0 fixed / 0 rejected |
 
 ## Open questions
 - None
