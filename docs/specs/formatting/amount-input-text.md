@@ -1,5 +1,5 @@
 # Amount input text
-Status: Draft · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount, formatting/formatter-reuse
+Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount, formatting/formatter-reuse
 
 ## Goal
 An amount (`Decimal`) and an ISO 4217 code as the text a user would type for it, so a form can show a stored amount in an editable field: ASCII digits, the locale's decimal separator, no grouping, sign or symbol, a whole amount without a fraction and any other with the currency's fraction digits (Q-1). The text is exactly what formatting/amount parses back to the same amount; an amount it would refuse has no text (Q-2).
@@ -37,7 +37,7 @@ An amount (`Decimal`) and an ISO 4217 code as the text a user would type for it,
 - BR-3 The text is ASCII digits only, apart from the decimal separator of BR-4: the whole part has no grouping and no leading zero, "0" when the amount is below one; no sign, space, currency symbol or other character, whatever the locale's own digits and grouping.
 - BR-4 A whole amount has no decimal separator and no fraction: 2000 and 2000.00 are "2000", zero is "0". Any other amount has the decimal separator followed by exactly the currency's fraction digits (formatting/amount BR-3), trailing zeros written (Q-1): 2100.5 PLN is "2100,50", 1.2 KWD "1,200". A currency with no fraction digits (JPY) is always whole (BR-6).
 - BR-5 The decimal separator is the locale's when it is a comma or a dot, the two formatting/amount BR-2 accepts; any other locale separator gives a dot. A comma in pl_PL and de_DE; a dot in en_GB, en_US and ar_EG (whose own separator is "٫").
-- BR-6 An amount the parser would refuse has no text: a negative amount, one with more fraction digits than its currency (counted by value, without trailing zeros: formatting/amount Q-4), or one whose text would have more than 38 digits, leading zeros not counted, gives `nil`; it is never rounded, truncated or signed (Q-2). Every text the output gives, parsed by `amount(from:isoCode:)` for the same code by a formatter in any locale, is exactly the amount.
+- BR-6 An amount the parser would refuse has no text: a negative amount, one with more fraction digits than its currency (counted by value, without trailing zeros: formatting/amount Q-4), one with more than 38 significant digits, leading zeros and trailing fraction zeros not counted (formatting/amount BR-3), or NaN gives `nil`; it is never rounded, truncated or signed (Q-2). Every text the output gives, parsed by `amount(from:isoCode:)` for the same code by a formatter in any locale, is exactly the amount.
 - BR-7 Sources follow formatting/amount BR-7, and the output keeps formatting/formatter-reuse BR-1 and BR-3: any Foundation formatter it needs is created once per instance and known code and reused, and the formatter stays `Sendable`.
 - BR-8 Owners are updated in the same change: `UtilitiesKit/README.md`'s status line says `AmountFormatter` also writes amount input text; `docs/specs/README.md` and `docs/specs/formatting/formatting.md` carry the formatting/amount-input-text row in sync with the spec's status.
 
@@ -52,9 +52,9 @@ A formatter is Polish (pl_PL) and the code PLN unless a check gives another. An 
 - AC-3 Given the Polish formatter, when "2000.00", "12.500" and "0.00" as decimals are written, then they are "2000", "12,50" and "0" (BR-4).
 - AC-4 Given the Polish formatter, when 1500 is written for JPY, 1.2 and 1250.505 for KWD and 3.1 for EUR, then they are "1500", "1,200", "1250,505" and "3,10" (BR-4).
 - AC-5 Given formatters for de_DE, en_US and ar_EG, when 2100.5 is written, then it is "2100,50", "2100.50" and "2100.50" (BR-3, BR-5).
-- AC-6 Given the Polish formatter, when -1, -0.5, 2.675 and 0.001 are written for PLN, 15.5 for JPY and 1.2345 for KWD, then each is `nil` (BR-6).
+- AC-6 Given the Polish formatter, when -1, -0.5, 2.675, 0.001 and `Decimal.nan` are written for PLN, 15.5 for JPY and 1.2345 for KWD, then each is `nil` (BR-6).
 - AC-7 Given the Polish formatter, when 2100.5 is written for "XYZ", "pln", "PL" and "", then each is `nil` (BR-2).
-- AC-8 Given the Polish formatter, when 12345678901234567890123456789012345678 is written, then it is "12345678901234567890123456789012345678"; 123456789012345678901234567890123456.5 is "123456789012345678901234567890123456,50"; and 1234567890123456789012345678901234567.5 is `nil` (BR-6).
+- AC-8 Given the Polish formatter, when 12345678901234567890123456789012345678 is written, then it is "12345678901234567890123456789012345678"; 1234567890123456789012345678901234567.5 is "1234567890123456789012345678901234567,50"; and 123456789012345678901234567890123456789 is `nil` (BR-6).
 - AC-9 Given every text AC-1 to AC-5 and AC-8 give, when the Polish and the en_GB formatters parse it with `amount(from:isoCode:)` for its code, then each gives exactly the amount written (BR-6).
 - AC-10 Given `AmountFormatter()` with no argument, when 2100.5 PLN is written, then it matches the process language: "2100,50" when `Locale.current`'s language is Polish, "2100.50" when it is English (BR-1).
 - AC-11 (code review) Given `AmountFormatter`, then `inputText(for:isoCode:)` is public with the signature Data defines, any Foundation formatter it uses is reused per formatting/formatter-reuse BR-1 and BR-3, and the increment adds no public type, static or shared instance, `Locale.current` read, copy, String Catalog, resource, package dependency or money type (Data, BR-1, BR-7).
@@ -66,3 +66,4 @@ A formatter is Polish (pl_PL) and the code PLN unless a check gives another. An 
 
 ## Changelog
 - 2026-11-14 Drafted from the placeholder: `AmountFormatter.inputText(for:isoCode:)`, a whole amount without a fraction and any other with the currency's fraction digits, the locale's comma or dot, `nil` for an amount the parser refuses (Q-1–Q-3) (create-spec)
+- 2026-11-14 BR-6 counts the 38-digit limit in significant digits as formatting/amount BR-3 does, and NaN gives `nil`; AC-6 and AC-8 follow; Approved (review-spec revalidation)
