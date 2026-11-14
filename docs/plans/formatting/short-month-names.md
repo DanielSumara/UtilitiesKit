@@ -78,7 +78,7 @@ Depends on: —
 |---|---|---|---|---|
 | S1 | Done | 4422a5a | d5e304b | 0 fixed / 0 rejected |
 | S2 | Done | d5e304b | 7ed9e1e | 0 fixed / 0 rejected |
-| S3 | Pending | — | — | — |
+| S3 | Done | 7ed9e1e | c8c7a1b | 0 fixed / 0 rejected |
 | S4 | Pending | — | — | — |
 
 ## Open questions
