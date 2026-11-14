@@ -11,7 +11,7 @@ A spec covers one screen or one capability of one feature; behavior spanning two
 | testing | [testing/test-utilities](testing/test-utilities.md) | TestUtilitiesKit product: language-keyed `match` on the test plan's Polish and English configurations, Difference diffs | Implemented |
 | formatting | [formatting/formatting](formatting/formatting.md) | Formatting feature map: date text and typed amounts in a locale, with a process fallback | — |
 | formatting | [formatting/month-title](formatting/month-title.md) | `DisplayDateFormatter`: month and year as one title in a locale, calendar and time zone, first character capitalized | Implemented |
-| formatting | [formatting/short-month-names](formatting/short-month-names.md) | `DisplayDateFormatter`: short standalone month names and a year on its own (1...9999), as the locale writes them | Approved |
+| formatting | [formatting/short-month-names](formatting/short-month-names.md) | `DisplayDateFormatter`: short standalone month names and a year on its own (1...9999), as the locale writes them | Planned |
 | formatting | [formatting/calendar-names](formatting/calendar-names.md) | `DisplayDateFormatter`: seven weekday names paired with their weekday numbers in the locale's week order, standalone month names | Implemented |
 | formatting | [formatting/amount](formatting/amount.md) | `AmountFormatter`: typed amounts for a currency code (comma or dot, grouping spaces, the currency's fraction digits); currency symbol and localized name | Implemented |
 | formatting | [formatting/amount-text](formatting/amount-text.md) | `AmountFormatter`: an amount and a currency code as text in the locale's own currency format, the currency's fraction digits rounded half away from zero | Implemented |
