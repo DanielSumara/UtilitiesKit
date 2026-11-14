@@ -77,7 +77,7 @@ Depends on: —
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
 | S1 | Done | 4422a5a | d5e304b | 0 fixed / 0 rejected |
-| S2 | Pending | — | — | — |
+| S2 | Done | d5e304b | 7ed9e1e | 0 fixed / 0 rejected |
 | S3 | Pending | — | — | — |
 | S4 | Pending | — | — | — |
 

@@ -26,4 +26,37 @@ internal struct DisplayDateFormatterShortMonthNamesTests {
         }
         #expect(formatter("ja_JP").shortMonthNames == (1...12).map { "\($0)月" })
     }
+
+    @Test(arguments: ["Pacific/Kiritimati", "Pacific/Pago_Pago"])
+    func `AC-7 time zone does not change the short month names`(identifier: String) throws {
+        let reference = try zoneFormatter("Europe/Warsaw")
+        let shifted = try zoneFormatter(identifier)
+        #expect(shifted.shortMonthNames == reference.shortMonthNames)
+        #expect(shifted.yearText(year: 2026) == reference.yearText(year: 2026))
+    }
+
+    @Test func `AC-8 default formatter follows the process language`() {
+        let locale: Locale = .current
+        let isPolish = locale.language.languageCode?.identifier == "pl"
+        let formatter = DisplayDateFormatter()
+        #expect(formatter.shortMonthNames.count == 12)
+        #expect(formatter.shortMonthNames.first == (isPolish ? "sty" : "Jan"))
+        #expect(formatter.yearText(year: 2026) == "2026")
+    }
+
+    @Test(arguments: ["pl_PL", "en_GB", "ja_JP", "ar_SA", "hi_IN"])
+    func `AC-9 every locale gives twelve names and a year text`(identifier: String) {
+        let formatter = formatter(identifier)
+        #expect(formatter.shortMonthNames.count == 12)
+        #expect(formatter.shortMonthNames.allSatisfy { !$0.isEmpty })
+        #expect(formatter.yearText(year: 2026)?.isEmpty == false)
+    }
+
+    private func zoneFormatter(_ timeZoneIdentifier: String) throws -> DisplayDateFormatter {
+        DisplayDateFormatter(
+            locale: Locale(identifier: "pl_PL"),
+            calendar: Calendar(identifier: .gregorian),
+            timeZone: try #require(TimeZone(identifier: timeZoneIdentifier))
+        )
+    }
 }
