@@ -1,5 +1,5 @@
 # Short month names
-Status: Draft · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/formatter-reuse
+Status: Approved · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/formatter-reuse
 
 ## Goal
 The text a month grid needs, from the same preconfigured `DisplayDateFormatter`: the short standalone month names in month order ("sty"…"gru", "Jan"…"Dec") and a year on its own ("2026"), each exactly as the locale writes it, so the Month Picker's cells and year row are display-ready (HomeBudgetApps reminders/schedule-reminders/month-picker BR-5, AC-5). The year is either the requested one or absent, the same year the month title names.
@@ -53,7 +53,7 @@ The text a month grid needs, from the same preconfigured `DisplayDateFormatter`:
 A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives another.
 
 - AC-1 Given the Polish formatter, when `shortMonthNames` is read, then it is "sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru", each starting with a lowercase letter (BR-2).
-- AC-2 Given a formatter for en_US, and again for en_GB, then `shortMonthNames` is "Jan" through "Dec", 12 entries, each starting with a capital letter; given ja_JP, then "1月" through "12月" (BR-2).
+- AC-2 Given a formatter for en_US, and again for en_GB, then `shortMonthNames` is "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", each starting with a capital letter; given ja_JP, then "1月" through "12月" (BR-2).
 - AC-3 Given the Polish formatter, when asked for the years 2026, 1, 999 and 9999, then the texts are "2026", "1", "999" and "9999"; given en_GB, then "2026" for 2026 (BR-3).
 - AC-4 Given a formatter for ja_JP, when asked for 2026, then the text is "2026年" (BR-3).
 - AC-5 Given the Polish formatter, when asked for the years 0, −1 and 10000, then each text is `nil` (BR-4).
@@ -71,3 +71,4 @@ A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives 
 
 ## Changelog
 - 2026-11-14 Drafted from the placeholder: `shortMonthNames` and `yearText(year:)` on `DisplayDateFormatter`, as the locale writes them, the year in the month title's range and calendar (create-spec)
+- 2026-11-14 Review round 1: AC-2 lists the twelve English names; Approved (review-spec)
