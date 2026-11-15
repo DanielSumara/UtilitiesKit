@@ -1,8 +1,8 @@
 # Amount input text — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/amount-input-text.md
 Repo: UtilitiesKit
-Status: Ready
-Run base: —
+Status: Done
+Run base: ad0edd9
 Depends on: —
 
 ## Slices
@@ -67,9 +67,9 @@ Depends on: —
 ## Progress
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
-| S1 | Pending | — | — | — |
-| S2 | Pending | — | — | — |
-| S3 | Pending | — | — | — |
+| S1 | Done | ad0edd9 | e955609 | 1 fixed / 0 rejected |
+| S2 | Done | e955609 | a001284 | 1 fixed / 0 rejected |
+| S3 | Done | a001284 | 34f5693 | 0 fixed / 0 rejected |
 
 ## Open questions
 - None

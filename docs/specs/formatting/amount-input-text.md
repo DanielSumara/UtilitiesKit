@@ -1,5 +1,5 @@
 # Amount input text
-Status: Planned · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount, formatting/formatter-reuse
+Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount, formatting/formatter-reuse
 
 ## Goal
 An amount (`Decimal`) and an ISO 4217 code as the text a user would type for it, so a form can show a stored amount in an editable field: ASCII digits, the locale's decimal separator, no grouping, sign or symbol, a whole amount without a fraction and any other with the currency's fraction digits (Q-1). The text is exactly what formatting/amount parses back to the same amount; an amount it would refuse has no text (Q-2).
@@ -67,3 +67,4 @@ A formatter is Polish (pl_PL) and the code PLN unless a check gives another. An 
 ## Changelog
 - 2026-11-14 Drafted from the placeholder: `AmountFormatter.inputText(for:isoCode:)`, a whole amount without a fraction and any other with the currency's fraction digits, the locale's comma or dot, `nil` for an amount the parser refuses (Q-1–Q-3) (create-spec)
 - 2026-11-14 BR-6 counts the 38-digit limit in significant digits as formatting/amount BR-3 does, and NaN gives `nil`; AC-6 and AC-8 follow; Approved (review-spec revalidation)
+- 2026-11-15 Implemented: [plan](../../plans/formatting/amount-input-text.md), ad0edd9..9be72b7
