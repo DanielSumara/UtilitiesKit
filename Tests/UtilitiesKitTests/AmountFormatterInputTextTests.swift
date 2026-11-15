@@ -20,7 +20,7 @@ internal struct AmountFormatterInputTextTests {
 
     @Test func `AC-1 Polish amounts`() {
         #expect(
-            texts([2000, 2100.5, 0.5, 7.05, 12_345_678.9, 0], locale: "pl_PL") == [
+            texts([2000, decimal("2100.5"), decimal("0.5"), decimal("7.05"), decimal("12345678.9"), 0], locale: "pl_PL") == [
                 "2000", "2100,50", "0,50", "7,05", "12345678,90", "0"
             ]
         )
@@ -28,7 +28,7 @@ internal struct AmountFormatterInputTextTests {
 
     @Test func `AC-2 en_GB amounts`() {
         #expect(
-            texts([2000, 2100.5, 0.5, 7.05, 12_345_678.9, 0], locale: "en_GB") == [
+            texts([2000, decimal("2100.5"), decimal("0.5"), decimal("7.05"), decimal("12345678.9"), 0], locale: "en_GB") == [
                 "2000", "2100.50", "0.50", "7.05", "12345678.90", "0"
             ]
         )
@@ -45,23 +45,23 @@ internal struct AmountFormatterInputTextTests {
     @Test func `AC-4 fraction digits follow the currency`() {
         #expect(texts([1500], locale: "pl_PL", isoCode: "JPY") == ["1500"])
         #expect(texts([decimal("1.2"), decimal("1250.505")], locale: "pl_PL", isoCode: "KWD") == ["1,200", "1250,505"])
-        #expect(texts([3.1], locale: "pl_PL", isoCode: "EUR") == ["3,10"])
+        #expect(texts([decimal("3.1")], locale: "pl_PL", isoCode: "EUR") == ["3,10"])
     }
 
     @Test func `AC-5 separator follows the locale`() {
-        #expect(texts([2100.5], locale: "de_DE") == ["2100,50"])
-        #expect(texts([2100.5], locale: "en_US") == ["2100.50"])
-        #expect(texts([2100.5], locale: "ar_EG") == ["2100.50"])
+        #expect(texts([decimal("2100.5")], locale: "de_DE") == ["2100,50"])
+        #expect(texts([decimal("2100.5")], locale: "en_US") == ["2100.50"])
+        #expect(texts([decimal("2100.5")], locale: "ar_EG") == ["2100.50"])
     }
 
     @Test func `AC-7 unknown codes give nil`() {
         for code in ["XYZ", "pln", "PL", ""] {
-            #expect(texts([2100.5], locale: "pl_PL", isoCode: code) == [nil])
+            #expect(texts([decimal("2100.5")], locale: "pl_PL", isoCode: code) == [nil])
         }
     }
 
     @Test func `AC-10 no-argument formatter follows the process language`() {
-        let text = AmountFormatter().inputText(for: 2100.5, isoCode: "PLN")
+        let text = AmountFormatter().inputText(for: decimal("2100.5"), isoCode: "PLN")
         switch processLocale.language.languageCode?.identifier {
         case "pl":
             #expect(text == "2100,50")
