@@ -17,8 +17,8 @@ extension AmountFormatter {
             return nil
         }
         let significantFraction = fractionScalars.dropLast(fractionScalars.reversed().prefix { $0 == "0" }.count)
-        let significantDigits = (whole + String(String.UnicodeScalarView(significantFraction))).drop { $0 == "0" }
-        guard significantFraction.count <= maximumFractionDigits, significantDigits.count <= Self.maximumSignificantDigits else {
+        let significantDigits = whole + String(String.UnicodeScalarView(significantFraction))
+        guard significantFraction.count <= maximumFractionDigits, Self.fitsSignificantDigits(significantDigits) else {
             return nil
         }
         var normalized = whole.isEmpty ? "0" : whole
@@ -29,6 +29,10 @@ extension AmountFormatter {
     }
 
     private static let maximumSignificantDigits = 38
+
+    static func fitsSignificantDigits(_ digits: String) -> Bool {
+        digits.drop { $0 == "0" }.count <= maximumSignificantDigits
+    }
 
     private static func isASCIIDigit(_ scalar: Unicode.Scalar) -> Bool {
         ("0"..."9").contains(scalar)

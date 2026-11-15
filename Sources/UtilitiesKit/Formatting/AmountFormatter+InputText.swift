@@ -8,8 +8,7 @@ extension AmountFormatter {
         let parts = amount.description.split(separator: ".", omittingEmptySubsequences: false)
         let whole = parts.first.map(String.init) ?? "0"
         let fraction = parts.count > 1 ? String(parts[1]).trimmingSuffix(while: { $0 == "0" }) : ""
-        let significantDigits = (whole + fraction).drop { $0 == "0" }
-        guard fraction.count <= digits, significantDigits.count <= Self.maximumSignificantDigits else {
+        guard fraction.count <= digits, Self.fitsSignificantDigits(whole + fraction) else {
             return nil
         }
         guard !fraction.isEmpty else {
@@ -18,8 +17,6 @@ extension AmountFormatter {
         let padded = fraction + String(repeating: "0", count: max(0, digits - fraction.count))
         return whole + decimalSeparator + padded
     }
-
-    private static let maximumSignificantDigits = 38
 
     private var decimalSeparator: String {
         locale.decimalSeparator == "," ? "," : "."
