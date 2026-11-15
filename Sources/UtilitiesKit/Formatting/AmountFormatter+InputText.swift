@@ -7,7 +7,7 @@ extension AmountFormatter {
         }
         let parts = amount.description.split(separator: ".", omittingEmptySubsequences: false)
         let whole = parts.first.map(String.init) ?? "0"
-        let fraction = parts.count > 1 ? String(parts[1]).trimmingSuffix(while: { $0 == "0" }) : ""
+        let fraction = parts.count > 1 ? Self.significantFraction(String(parts[1])) : ""
         guard fraction.count <= digits, Self.fitsSignificantDigits(whole + fraction) else {
             return nil
         }
@@ -20,15 +20,5 @@ extension AmountFormatter {
 
     private var decimalSeparator: String {
         locale.decimalSeparator == "," ? "," : "."
-    }
-}
-
-private extension String {
-    func trimmingSuffix(while predicate: (Character) -> Bool) -> String {
-        var result = self
-        while let last = result.last, predicate(last) {
-            result.removeLast()
-        }
-        return result
     }
 }
