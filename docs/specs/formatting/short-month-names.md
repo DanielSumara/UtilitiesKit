@@ -1,5 +1,5 @@
 # Short month names
-Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/formatter-reuse
+Status: Implemented · Actual cost: $4.15 (3 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/formatter-reuse
 
 ## Goal
 The text a month grid needs, from the same preconfigured `DisplayDateFormatter`: the short standalone month names in month order ("sty"…"gru", "Jan"…"Dec") and a year on its own ("2026"), each exactly as the locale writes it, so the Month Picker's cells and year row are display-ready (HomeBudgetApps reminders/schedule-reminders/month-picker BR-5, AC-5). The year is either the requested one or absent, the same year the month title names.

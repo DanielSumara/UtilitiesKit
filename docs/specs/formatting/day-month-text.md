@@ -1,5 +1,5 @@
 # Day and month text
-Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/day-text
+Status: Implemented · Actual cost: $3.03 (3 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/day-text
 
 ## Goal
 A Gregorian date's day and full month name without the year or weekday, as the locale writes them ("15 października", "15 October", "October 15"), from the same preconfigured `DisplayDateFormatter` as the day outputs; `nil` for a date that does not exist.

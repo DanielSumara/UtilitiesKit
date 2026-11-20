@@ -1,5 +1,5 @@
 # Amount
-Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
+Status: Implemented · Actual cost: $5.31 (6 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
 
 ## Goal
 Amounts typed by a user and the currencies they are in: one preconfigured `AmountFormatter` turns typed text into a `Decimal` for an ISO 4217 code, with a comma or a dot as the decimal separator and optional spaces between thousands, and gives a currency's display-ready symbol and localized name in its locale. An amount is either exactly what was typed or absent: never rounded, never guessed (BR-2, BR-3). Fraction digits come from the currency, not from the caller (Q-1).

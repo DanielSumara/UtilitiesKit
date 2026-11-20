@@ -1,5 +1,5 @@
 # Amount input text
-Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount, formatting/formatter-reuse
+Status: Implemented · Actual cost: $4.07 (4 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/amount, formatting/formatter-reuse
 
 ## Goal
 An amount (`Decimal`) and an ISO 4217 code as the text a user would type for it, so a form can show a stored amount in an editable field: ASCII digits, the locale's decimal separator, no grouping, sign or symbol, a whole amount without a fraction and any other with the currency's fraction digits (Q-1). The text is exactly what formatting/amount parses back to the same amount; an amount it would refuse has no text (Q-2).

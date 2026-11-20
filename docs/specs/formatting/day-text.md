@@ -1,5 +1,5 @@
 # Day text
-Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
+Status: Implemented · Actual cost: $7.70 (10 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title
 
 ## Goal
 A Gregorian date as display text from the same preconfigured `DisplayDateFormatter`: its abbreviated weekday ("czw.", "Thu") and its full date with the weekday ("czwartek, 15 października 2026", "Thursday, 15 October 2026"), as the locale writes them. The date is always Gregorian, the apps' only date (Q-1); the text is either the requested day or absent, never a neighbouring day (BR-4).

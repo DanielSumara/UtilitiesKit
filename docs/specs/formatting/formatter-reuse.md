@@ -1,5 +1,5 @@
 # Formatter reuse
-Status: Implemented · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/day-text, formatting/day-month-text, formatting/amount, formatting/amount-text
+Status: Implemented · Actual cost: $5.45 (4 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: formatting/month-title, formatting/calendar-names, formatting/day-text, formatting/day-month-text, formatting/amount, formatting/amount-text
 
 ## Goal
 A `DisplayDateFormatter` or `AmountFormatter` builds each Foundation formatter it needs once and reuses it on every later call, so a list that formats a date and an amount per row pays the setup once. Today a new `DateFormatter` per `fullDate` and `abbreviatedWeekday` call is most of a 2.7 s Schedule rebuild (HomeBudgetApps `docs/pitfalls/unit-test-duration.md`). Every output stays as the formatting specs define it.
