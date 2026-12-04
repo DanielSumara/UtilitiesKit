@@ -24,5 +24,5 @@ Locale-aware text for the apps: dates, starting with the month title, and amount
 | [formatting/formatter-reuse](formatter-reuse.md) | capability | Each configured Foundation formatter created once per instance and reused across calls, safe for concurrent calls; output unchanged | — | Implemented |
 
 ## Later
-- Other date outputs (short date, date and time) and parsing date strings in several formats: each arrives with the first spec that needs it (month-title Q-1, Q-3)
+- Other date outputs (short date, date and time) and parsing date strings in several formats: each arrives with the first spec that needs it (formatting/month-title Q-1, formatting/month-title Q-3)
 - Day and month with the year for a date outside the current year, and with an abbreviated month: each arrives with the first spec that needs it (day-month-text Scope)

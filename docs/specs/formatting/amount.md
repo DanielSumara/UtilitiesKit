@@ -16,7 +16,7 @@ Amounts typed by a user and the currencies they are in: one preconfigured `Amoun
   - Which currencies a screen offers: the app (HomeBudgetApps reminders/configure-reminders/reminder-form Data)
   - A currency's fraction digits as public API or on `DK.CurrencyOption`: `HomeBudgetApps/docs/nice-to-have.md` "Currency fraction digits"
   - Signs, arithmetic, exponents, digits of other scripts and grouping with a dot, a comma or an apostrophe: rejected (BR-2, Q-3)
-  - Any money or amount type in UtilitiesKit: `Money` stays in DataKit (formatting/decisions/month-title Q-2)
+  - Any money or amount type in UtilitiesKit: `Money` stays in DataKit (formatting/month-title Q-2)
   - User-facing copy, a String Catalog or resources: symbols and names come from locale data, not copy
   - A release tag and `CHANGELOG.md`
 
@@ -60,7 +60,7 @@ Amounts typed by a user and the currencies they are in: one preconfigured `Amoun
 - BR-8 Owners are updated in the same change: `UtilitiesKit/README.md`'s status line names `AmountFormatter`; `docs/specs/README.md` and `docs/specs/formatting/formatting.md` carry the formatting/amount row in sync with the spec's status.
 
 ## Screens
-- HomeBudgetApps reminders/configure-reminders/reminder-form: the amount is parsed for the chosen currency, and the currency options take their symbol and name (its BR-7, BR-11, Data, AC-8).
+- HomeBudgetApps reminders/configure-reminders/reminder-form: the amount is parsed for the chosen currency, and the currency options take their symbol and name (HomeBudgetApps reminders/configure-reminders/reminder-form BR-7, HomeBudgetApps reminders/configure-reminders/reminder-form BR-11, Data, HomeBudgetApps reminders/configure-reminders/reminder-form AC-8).
 
 ## Acceptance criteria
 A formatter is Polish (pl_PL) and the code PLN unless a check gives another.

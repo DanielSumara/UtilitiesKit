@@ -86,7 +86,7 @@ Give every form one way to validate what the user enters. A rule says what a val
 - HomeBudgetApps reminders/configure-reminders/reminder-form: validates the reminder's name with these rules.
 
 ## Acceptance criteria
-Rules fail with the message "Błąd" unless a check gives another in parentheses, e.g. `required` ("A"). A validator check's rule is 3 to 10 characters unless it gives another, and its inputs and focus changes follow each other in the order given. Tests cite an AC with lettered checks per check (e.g. AC-2a). Tests pass in both language configurations of the UtilitiesKit test plan; a rule that takes a locale gets an explicit one in its tests.
+Rules fail with the message "Błąd" unless a check gives another in parentheses, e.g. `required` ("A"). A validator check's rule is 3 to 10 characters unless it gives another, and its inputs and focus changes follow each other in the order given. Tests cite an AC with lettered checks per check (e.g. `AC-2a`). Tests pass in both language configurations of the UtilitiesKit test plan; a rule that takes a locale gets an explicit one in its tests.
 
 Validation result
 - AC-1 Given a valid result, then it is valid with no reason; given an undetermined one, then it isn't valid and has no reason; given an invalid one with the reason "A", then it isn't valid and its reason is "A" (Data, BR-1).

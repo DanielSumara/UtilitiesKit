@@ -48,7 +48,7 @@ A Gregorian date as display text from the same preconfigured `DisplayDateFormatt
 - BR-7 Owners are updated in the same change: `UtilitiesKit/README.md`'s status line names the day outputs of `DisplayDateFormatter`; `docs/specs/README.md` and `docs/specs/formatting/formatting.md` carry the formatting/day-text row in sync with the spec's status.
 
 ## Screens
-- HomeBudgetApps reminders/due-items/list: the date column's abbreviated weekday, the today marker's and VoiceOver's full date (its BR-3, BR-5, BR-8).
+- HomeBudgetApps reminders/due-items/list: the date column's abbreviated weekday, the today marker's and VoiceOver's full date (HomeBudgetApps reminders/due-items/list BR-3, HomeBudgetApps reminders/due-items/list BR-5, HomeBudgetApps reminders/due-items/list BR-8).
 
 ## Acceptance criteria
 A formatter is Polish (pl_PL), Gregorian and Europe/Warsaw unless a check gives another.

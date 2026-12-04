@@ -15,4 +15,4 @@ Validation every form uses: a rule says what a valid input is, a validation resu
 | [validation/validators](validators.md) | capability | Validation result, focus-aware validator, text rules (required, length) and composition; locale only when a rule is built | — | Implemented |
 
 ## Later
-- Rules that parse or format with a locale (amount, rate, account number), comparisons, decimal places and parsed values: each arrives with the first form needing it (validators Q-2)
+- Rules that parse or format with a locale (amount, rate, account number), comparisons, decimal places and parsed values: each arrives with the first form needing it (validation/validators Q-2)

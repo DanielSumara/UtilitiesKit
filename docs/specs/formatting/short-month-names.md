@@ -14,7 +14,7 @@ The text a month grid needs, from the same preconfigured `DisplayDateFormatter`:
   - Wide standalone month names and weekday names: formatting/calendar-names
   - The month title that labels each cell: formatting/month-title
   - Very short and narrow month names, abbreviated names used inside a date sentence, a year with a month or a day: the first spec that needs them
-  - Capitalizing a name or a year: these outputs stay as the locale writes them, as calendar-names Q-2 decided for the wide names
+  - Capitalizing a name or a year: these outputs stay as the locale writes them, as formatting/calendar-names Q-2 decided for the wide names
   - The Month Picker, its view data, flags, bounds and copy: DesignKit components/month-picker, HomeBudgetApps reminders/schedule-reminders/month-picker
   - Parsing a short name or a year back: the first spec that needs it
   - User-facing copy, a String Catalog or resources: the text comes from locale data, not copy
