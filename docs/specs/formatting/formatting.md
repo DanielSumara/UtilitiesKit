@@ -22,6 +22,7 @@ Locale-aware text for the apps: dates, starting with the month title, and amount
 | [formatting/day-text](day-text.md) | capability | A Gregorian date's abbreviated weekday and full date with weekday, as the locale writes them | — | Implemented |
 | [formatting/day-month-text](day-month-text.md) | capability | A Gregorian date's day and full month name without the year, as the locale writes them | — | Implemented |
 | [formatting/formatter-reuse](formatter-reuse.md) | capability | Each configured Foundation formatter created once per instance and reused across calls, safe for concurrent calls; output unchanged | — | Implemented |
+| [formatting/payment-numbers](payment-numbers.md) | capability | Polish account numbers (NRB) and phone numbers: typed text parsed to digits or refused, digits as grouped text | — | Not started |
 
 ## Later
 - Other date outputs (short date, date and time) and parsing date strings in several formats: each arrives with the first spec that needs it (formatting/month-title Q-1, formatting/month-title Q-3)
