@@ -1,5 +1,5 @@
 # Payment numbers
-Status: Planned · Value: 3 · Estimated cost: 2 · Actual cost: $3.05 (4 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
+Status: Planned · Value: 3 · Estimated cost: 2 · Actual cost: $3.30 (4 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
 
 ## Goal
 Polish bank account numbers (NRB) and Polish phone numbers as a user types or pastes them, read to their digits or refused, and the digits written back as the grouped text people recognize. An account number may carry spaces and a `PL` prefix and must have 26 digits with valid check digits; a phone number may carry spaces, hyphens and a `+48` or `0048` prefix and must have 9 digits, the first not 0 (Q-1, Q-5). The digits are what an app stores; the grouped text is what it shows.

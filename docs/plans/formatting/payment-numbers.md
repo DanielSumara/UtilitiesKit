@@ -66,7 +66,7 @@ Depends on: —
 | Slice | Status | Base | Head | Review |
 |---|---|---|---|---|
 | S1 | Done | 4a76c64 | 4bd2e15 | 0 fixed / 0 rejected |
-| S2 | Pending | — | — | — |
+| S2 | Done | 4bd2e15 | 980ca77 | 0 fixed / 0 rejected |
 | S3 | Pending | — | — | — |
 
 ## Open questions
