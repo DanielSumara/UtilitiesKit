@@ -1,8 +1,8 @@
 # Payment numbers — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/payment-numbers.md
 Repo: UtilitiesKit
-Status: Ready
-Run base: —
+Status: In progress
+Run base: 4a76c6462fdb7a49c2316fee9e07d5a98c8d100e
 Depends on: —
 
 ## Slices
