@@ -1,7 +1,7 @@
 # Payment numbers — implementation plan
 Spec: UtilitiesKit/docs/specs/formatting/payment-numbers.md
 Repo: UtilitiesKit
-Status: In progress
+Status: Done
 Run base: 4a76c6462fdb7a49c2316fee9e07d5a98c8d100e
 Depends on: —
 
@@ -67,7 +67,7 @@ Depends on: —
 |---|---|---|---|---|
 | S1 | Done | 4a76c64 | 4bd2e15 | 0 fixed / 0 rejected |
 | S2 | Done | 4bd2e15 | 980ca77 | 0 fixed / 0 rejected |
-| S3 | Pending | — | — | — |
+| S3 | Done | 980ca77 | d906719 | 0 fixed / 0 rejected |
 
 ## Open questions
 - None

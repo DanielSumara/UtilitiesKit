@@ -1,5 +1,5 @@
 # Payment numbers
-Status: Planned · Value: 3 · Estimated cost: 2 · Actual cost: $3.30 (4 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
+Status: Implemented · Value: 3 · Estimated cost: 2 · Actual cost: $3.72 (4 sessions) · Level: capability · Repo: UtilitiesKit · Feature: formatting · Module or target: UtilitiesKit, UtilitiesKitTests · Depends on: —
 
 ## Goal
 Polish bank account numbers (NRB) and Polish phone numbers as a user types or pastes them, read to their digits or refused, and the digits written back as the grouped text people recognize. An account number may carry spaces and a `PL` prefix and must have 26 digits with valid check digits; a phone number may carry spaces, hyphens and a `+48` or `0048` prefix and must have 9 digits, the first not 0 (Q-1, Q-5). The digits are what an app stores; the grouped text is what it shows.
@@ -81,3 +81,4 @@ No copy of its own: the grouped text is digits and spaces in every language.
 - 2026-12-10 Drafted from the placeholder: `AccountNumberFormatter` and `PhoneNumberFormatter`, each `digits(from:)` and `text(for:)`, `nil` on refusal (Q-1–Q-3). Value 3: reminders/payee-details, itself Value 3, cannot read or show an account number or phone without it; Estimated cost 2: two small Foundation-only value types and their tests, no locale, copy or concurrency (create-spec)
 - 2026-12-10 Round 1: both readers ignore invisible format characters, so a number pasted from Contacts is read (Q-4); phone digits start with 1 to 9, reading and writing (Q-5); only the keyboard hyphen is ignored (Q-6); any Unicode whitespace is ignored; `UtilitiesKit/CLAUDE.md`'s `Locale` rule gets an exception (Q-7); ACs for non-ASCII digits when writing. Value and Estimated cost unchanged (review-spec)
 - 2026-12-10 Revalidation: AC-1 and AC-7 also read an invisible character between digits (BR-1); Value and Estimated cost unchanged; Approved (review-spec)
+- 2026-12-10 Implemented: [plan](../../plans/formatting/payment-numbers.md), 4a76c64..d906719
